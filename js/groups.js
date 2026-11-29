@@ -440,7 +440,8 @@ async function renderGroupDetail(group) {
         ${isGM ? `
         ${playedBy}
         <button class="btn btn-dim" style="font-size:calc(10px * var(--fs));padding:1px 6px" onclick="openEditTempCharacter('${t.id}')">Edit</button>
-        <button class="btn btn-dim" style="font-size:calc(10px * var(--fs));padding:1px 6px" onclick="deleteTempCharacter('${t.id}','${group.id}')">Delete</button>` : ''}
+        <button class="btn btn-dim" style="font-size:calc(10px * var(--fs));padding:1px 6px" onclick="deleteTempCharacter('${t.id}','${group.id}')">Delete</button>` : `
+        <button class="btn btn-dim" style="font-size:calc(10px * var(--fs));padding:1px 6px" onclick="openEditTempCharacter('${t.id}')">Edit</button>`}
       </li>`;
       }).join('')
     : '<li class="note">No temp characters yet.</li>';
@@ -497,7 +498,7 @@ async function renderGroupDetail(group) {
       ${tempPlayedBySupported ? '' : '<div class="warn">To let a player play a temp character, an admin needs to run schema_v32_temp_character_player.sql in Supabase.</div>'}
     </div>` : (tempChars || []).length ? `
     <div class="form-group" style="margin-top:8px">
-      <label style="margin:0">Temp Characters You Play${infoTip(`The GM set you to play these. You can run them in combat: initiative, HP, status and effects.`)}</label>
+      <label style="margin:0">Temp Characters You Play${infoTip(`The GM set you to play these. You can edit their stats (Edit) and run them in combat: initiative, HP, status and effects.`)}</label>
       <ul style="margin:4px 0 0 16px;padding:0;font-size:calc(13px * var(--fs))">${tempCharsHtml}</ul>
     </div>` : ''}
     <div class="form-group" style="margin-top:8px">

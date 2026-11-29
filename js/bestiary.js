@@ -592,15 +592,18 @@ function bestiaryAbilityGroup(title, options, field) {
 
 function renderBestiaryEditor() {
   const d = bestiaryDraft;
+  // A player editing the temp character the GM set them to play (schema_v33): the
+  // stats only -- no group, templates, delete or duplicate, which stay the GM's.
+  const asPlayer = !!(d.created_by && d.created_by !== currentUser.id && d.is_temp_pc);
   const xp = computeFoeXP(d);
   document.getElementById('main').innerHTML = `
   <div class="panel">
     <div class="panel-header" style="display:flex;justify-content:space-between;align-items:flex-start">
       <div style="flex:1">
-        <div style="font-size:calc(11px * var(--fs));color:var(--gold-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Beastiary entry</div>
+        <div style="font-size:calc(11px * var(--fs));color:var(--gold-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">${asPlayer ? 'Temp character you play' : 'Beastiary entry'}</div>
         <input class="w-full" value="${escapeHtml(d.name||'')}" placeholder="Foe name" style="font-family:var(--font-display);font-style:italic;font-weight:bold;font-size:calc(22px * var(--fs));color:var(--header-text);border:1px solid transparent; background:transparent" onchange="updateBestiaryField('name',this.value)">
       </div>
-      <span class="type-badge" style="color:var(--red-b);border-color:var(--red-b)">GM only</span>
+      ${asPlayer ? '' : '<span class="type-badge" style="color:var(--red-b);border-color:var(--red-b)">GM only</span>'}
     </div>
     <div class="panel-body">
       <div class="form-row">
@@ -610,13 +613,15 @@ function renderBestiaryEditor() {
         <div class="form-group" style="flex:1"><label>Location</label>
           <input class="w-full"  value="${escapeHtml(d.location||'')}" placeholder="e.g. GA r3" onchange="updateBestiaryField('location',this.value)">
         </div>
+        ${asPlayer ? '' : `
         <div class="form-group" style="flex:1"><label>Prepped for group (optional)</label>
           <select onchange="updateBestiaryField('group_id', this.value || null)">
             <option value="">— none / reusable anywhere —</option>
             ${myGroups.map(g => `<option value="${g.id}" ${d.group_id===g.id?'selected':''}>${escapeHtml(g.name)}</option>`).join('')}
           </select>
-        </div>
+        </div>`}
       </div>
+      ${asPlayer ? '' : `
       <div class="form-row" style="align-items:flex-end;margin-bottom:10px">
         <div class="form-group" style="flex:1"><label>Load base stats from a template${infoTip(`"Wiki creatures" come from the current wiki Bestiary. "My templates" are ones you've saved yourself -- see the button below. Loading fills in stats -- still fully editable after. "Delete selected" only works on your own templates.`)}</label>
           <select id="bf-race-template" class="w-lg">
@@ -634,7 +639,7 @@ function renderBestiaryEditor() {
       </div>
       <div class="form-row" style="margin-bottom:10px">
         <div class="form-group"><button class="btn btn-dim" onclick="saveCurrentAsBestiaryTemplate()">Save current stats as a new template</button></div>
-      </div>
+      </div>`}
 
       <div style="font-size:calc(11px * var(--fs));color:var(--gold-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Core stats</div>
       <div class="form-row">
@@ -761,7 +766,7 @@ function renderBestiaryEditor() {
       <textarea class="w-full" id="bf-notes-textarea" style="min-height:70px" onchange="updateBestiaryField('notes',this.value)" placeholder="Racial traits, darksight, description...">${escapeHtml(d.notes||'')}</textarea>
 
       <div class="modal-actions" style="margin-top:14px">
-        ${bestiaryEditingId !== 'new' ? `<button class="btn btn-red" onclick="deleteBestiaryEntry('${bestiaryEditingId}')">Delete</button><button class="btn btn-dim" onclick="duplicateBestiaryEntry('${bestiaryEditingId}')">Duplicate</button>` : ''}
+        ${bestiaryEditingId !== 'new' && !asPlayer ? `<button class="btn btn-red" onclick="deleteBestiaryEntry('${bestiaryEditingId}')">Delete</button><button class="btn btn-dim" onclick="duplicateBestiaryEntry('${bestiaryEditingId}')">Duplicate</button>` : ''}
         <button class="btn btn-dim" onclick="closeBestiaryEditor()">Cancel</button>
         <button class="btn btn-gold" onclick="saveBestiaryEntry()">Save</button>
       </div>
