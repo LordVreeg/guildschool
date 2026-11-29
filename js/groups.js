@@ -304,6 +304,7 @@ async function renderGroupDetail(group) {
   ]);
   // For "Played by": the group's players, by email, with their characters' names
   const tempPlayers = isGM ? await loadGroupPlayersForTemp(group.id, roster || []) : [];
+  groupTempPlayers = tempPlayers;
   const el = document.getElementById('group-detail');
   if (!el) return;
   if (rErr || volErr || tcErr || encListErr) {
@@ -432,7 +433,8 @@ async function renderGroupDetail(group) {
         const maxHp = t.max_hp != null ? t.max_hp : Math.round(t.avg_hp || 0);
         const playedBy = isGM && tempPlayedBySupported ? `<select class="temp-played-by" title="The player who plays this temp character: they can run it in combat" onchange="setTempPlayedBy('${t.id}', this.value, '${group.id}')">
             <option value="">Played by: nobody (GM)</option>
-            ${tempPlayers.map(p => `<option value="${p.id}" ${t.played_by === p.id ? 'selected' : ''}>Played by: ${escapeHtml(p.label)}</option>`).join('')}
+            <optgroup label="In this group">${tempPlayers.filter(p => !p.outside).map(p => `<option value="${p.id}" ${t.played_by === p.id ? 'selected' : ''}>Played by: ${escapeHtml(p.label)}</option>`).join('')}</optgroup>
+            <optgroup label="Not in this group (adds them as a player)">${tempPlayers.filter(p => p.outside).map(p => `<option value="${p.id}" ${t.played_by === p.id ? 'selected' : ''}>Played by: ${escapeHtml(p.label)}</option>`).join('')}</optgroup>
             ${t.played_by && !tempPlayers.some(p => p.id === t.played_by) ? `<option value="${t.played_by}" selected>Played by: someone no longer in the group</option>` : ''}
           </select>` : '';
         return `<li style="display:flex;align-items:center;gap:6px;margin-bottom:2px;flex-wrap:wrap">
@@ -613,20 +615,36 @@ async function loadGroupTempChars(groupId, isGM) {
   if (!res.error) tempPlayedBySupported = true;
   return res;
 }
-// The group's players (not GMs) for "Played by": [{ id, label }], label = email (their characters).
+// Everyone who can play a temp character, for "Played by": [{ id, label, outside }].
+// The group's players first (label = email and their characters), then every other
+// approved player (outside: true) -- picking one of those adds them to the group as
+// a player, since only members can see a group's combats and chat.
+let groupTempPlayers = [];
 async function loadGroupPlayersForTemp(groupId, roster) {
-  const { data: members } = await sb.from('group_members').select('user_id, role').eq('group_id', groupId);
-  const ids = (members || []).filter(m => m.role !== 'gm').map(m => m.user_id);
-  if (!ids.length) return [];
-  const { data: profs } = await sb.from('profile_lookup').select('id, email').in('id', ids);
+  const [{ data: members }, { data: profs }] = await Promise.all([
+    sb.from('group_members').select('user_id, role').eq('group_id', groupId),
+    sb.from('profile_lookup').select('id, email')
+  ]);
+  const memberIds = new Set((members || []).map(m => m.user_id));
+  const playerIds = (members || []).filter(m => m.role !== 'gm').map(m => m.user_id);
   const emailOf = {};
   for (const p of profs || []) emailOf[p.id] = p.email;
-  return ids.map(id => {
+  const inGroup = playerIds.map(id => {
     const chars = roster.filter(r => r.owner_id === id && !r.is_npc).map(r => r.name).filter(Boolean);
-    return { id, label: (emailOf[id] || 'a player') + (chars.length ? ` (${chars.join(', ')})` : '') };
+    return { id, label: (emailOf[id] || 'a player') + (chars.length ? ` (${chars.join(', ')})` : ''), outside: false };
   }).sort((a, b) => a.label.localeCompare(b.label));
+  const outside = (profs || []).filter(p => !memberIds.has(p.id) && p.id !== currentUser.id)
+    .map(p => ({ id: p.id, label: p.email || 'a player', outside: true }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+  return inGroup.concat(outside);
 }
 async function setTempPlayedBy(entryId, userId, groupId) {
+  const p = userId ? groupTempPlayers.find(x => x.id === userId) : null;
+  if (p && p.outside) {
+    if (!await appConfirm(`${p.label} isn't in this group. Add them as a player, so they can see its combats and chat, and have them play this temp character?`, 'Add and assign')) { renderGroupModule(); return; }
+    const { error: mErr } = await sb.from('group_members').insert({ group_id: groupId, user_id: userId, role: 'player' });
+    if (mErr && !/duplicate|already/i.test(mErr.message || '')) { appAlert('Could not add them to the group: ' + mErr.message); renderGroupModule(); return; }
+  }
   const { error } = await sb.from('bestiary_entries').update({ played_by: userId || null }).eq('id', entryId);
   if (error) { appAlert('Could not set who plays it: ' + error.message); }
   renderGroupModule();
