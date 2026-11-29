@@ -366,6 +366,7 @@ effects) and sees it on the group page. This needs the `played_by` column and
 access rules from `schema_v32_temp_character_player.sql`, run once in the
 Supabase SQL Editor (after schema_v31). Until it is run the GM sees a note
 instead of the "Played by" dropdown. A player can also edit the stat block of the temp character they play once
-`schema_v33_temp_character_player_edit.sql` is run too. Posting as a temp
-character in the chat is not done yet: the chat's database trigger decides who may post under which
-name, and its SQL isn't in this repo. The SQL file lives in `GS Tool\`.
+`schema_v33_temp_character_player_edit.sql` is run too. Posting in the chat as a temp character (Post as, /att, /prot, /init) needs
+`schema_v34_chat_temp_character.sql`, which replaces the chat's insert trigger
+(`chat_before_insert`) with the same function plus temp characters and
+whispers to a player by user id. The SQL file lives in `GS Tool\`.

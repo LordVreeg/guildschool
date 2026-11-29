@@ -26,6 +26,10 @@ dice syntax, inline rolls, macros and roll queries.
   group's NPCs and temp characters, and as **GM**. Posting as a name works
   like `/as` and `/emas`. It starts on the selected character; after that
   the choice is remembered for each group.
+- **Temp characters:** a player the GM set to play a temp character (group
+  page, "Played by") gets it under Post as, in a "Temp characters" section,
+  and can talk, whisper, `/att`, `/prot` and `/init` as it, using its stat
+  block. Needs schema_v32 and schema_v34.
 - **Foes (GM):** Post as also lists **Foes in combat** (each foe in the
   group's active or paused fights, by its name there, such as "Goblin 2")
   and **Foes (Beastiary)** (the group's own Beastiary foes that aren't

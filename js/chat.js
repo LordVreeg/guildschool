@@ -22,6 +22,7 @@ let chatChannel = null;
 let chatSetupError = null;  // set when the table isn't there yet
 let chatRoster = [];        // group_roster rows (id, owner_id, name, is_npc) for chatGroupId
 let chatTempNames = [];     // the group's temp characters' names (GM only), for "Post as"
+let chatTempEntries = [];   // temp characters (Beastiary rows): the GM's for this group, or the ones this player plays
 let chatTalkToMyself = false;
 let chatHistory = [];       // what you've sent, newest last (up-arrow recall)
 let chatHistoryPos = -1;
@@ -383,16 +384,30 @@ function chatFindFoe(name) {
   const n = String(name || '').trim().toLowerCase();
   return chatFoes.find(f => f.name.trim().toLowerCase() === n) || null;
 }
+// A name posted as that has a stat block to /att and /prot from: a foe (GM),
+// or a temp character -- the group's (GM) or one this player plays.
+// Same shape as a foe: { name, entry, combatant }.
+function chatFindPostAsEntry(name) {
+  const n = String(name || '').trim().toLowerCase();
+  const t = chatTempEntries.find(e => (e.name || '').trim().toLowerCase() === n);
+  return (chatIsGM() && chatFindFoe(name)) || (t ? { name: t.name, entry: t, combatant: null, source: 'Temp characters' } : null);
+}
 
 async function loadChatRoster() {
   const groupId = chatGroupId;
+  // Temp characters: the GM gets the group's (to post and /att as); a player
+  // gets the ones the GM set them to play (schema_v32/v34; none before that).
   const [{ data, error }, temps] = await Promise.all([
     sb.from('group_roster').select('id, owner_id, name, is_npc').eq('group_id', groupId),
-    chatIsGM() ? sb.from('bestiary_entries').select('name').eq('group_id', groupId).eq('is_temp_pc', true) : Promise.resolve({ data: [] })
+    chatIsGM()
+      ? sb.from('bestiary_entries').select('*').eq('group_id', groupId).eq('is_temp_pc', true)
+      : sb.from('bestiary_entries').select('*').eq('group_id', groupId).eq('is_temp_pc', true).eq('played_by', currentUser.id)
+          .then(r => r, () => ({ data: [] }))
   ]);
   if (groupId !== chatGroupId) return;
   chatRoster = error ? [] : (data || []);
-  chatTempNames = temps.error ? [] : (temps.data || []).map(t => t.name).filter(Boolean);
+  chatTempEntries = temps.error ? [] : (temps.data || []).filter(t => t.name);
+  chatTempNames = chatIsGM() ? chatTempEntries.map(t => t.name) : [];
   await chatLoadFoes(groupId);
 }
 
@@ -430,7 +445,13 @@ function chatPostAsOptions(groupId) {
   const mine = chatMyCharacters(groupId);
   const opts = mine.map(c => ({ value: c.rowId, label: c.name }));
   const group = myGroups.find(g => g.id === groupId);
-  if (!group || group.myRole !== 'gm') return opts;
+  if (!group || group.myRole !== 'gm') {
+    // a player also speaks as the temp characters the GM set them to play
+    const taken = new Set(opts.map(o => o.label.toLowerCase()));
+    chatTempEntries.map(t => t.name).sort((a, b) => a.localeCompare(b))
+      .forEach(n => { if (!taken.has(n.toLowerCase())) { taken.add(n.toLowerCase()); opts.push({ value: CHAT_AS_PREFIX + n, label: n, section: 'Temp characters' }); } });
+    return opts;
+  }
   const taken = new Set(opts.map(o => o.label.toLowerCase()));
   const named = (name, label, section) => {
     if (!name || taken.has(name.toLowerCase())) return;

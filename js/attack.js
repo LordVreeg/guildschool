@@ -324,7 +324,8 @@ async function chatAttGMAnswer(msg) {
   const answer = await attGMPrompt(rq, false);
   if (!answer) return;   // closed without answering: the attacker can still decide at the table
   const payload = { att_reply: Object.assign({ req: rq.id }, answer.manual ? { manual: true } : attGMOutcome(rq, answer.av)) };
-  payload.whisper = { characters: msg.character_id ? [msg.character_id] : [], gm: false };
+  // back to the attacker: their character, or (a temp character they play) the player themselves (schema_v34)
+  payload.whisper = msg.character_id ? { characters: [msg.character_id], gm: false } : { characters: [], users: [msg.author_id], gm: false };
   await chatInsertMessage({ kind: 'message', body: '⚔ attack resolved', payload });
 }
 function chatAttGMDone(which) {
@@ -366,9 +367,9 @@ async function chatProtFlow() {
   } else {
     const sel = document.getElementById('chat-post-as');
     const v = sel ? sel.value : '';
-    if (v.startsWith(CHAT_AS_PREFIX) && chatIsGM()) {
+    if (v.startsWith(CHAT_AS_PREFIX) && (chatIsGM() || chatFindPostAsEntry(v.slice(CHAT_AS_PREFIX.length)))) {
       who = v.slice(CHAT_AS_PREFIX.length).trim();
-      const foe = chatFindFoe(who);   // a foe in combat ("Goblin 2") or the group's Beastiary: its entry
+      const foe = chatFindPostAsEntry(who);   // a foe in combat ("Goblin 2"), the group's Beastiary, or a temp character: its entry
       let e = foe && foe.entry;
       if (!e) {
         const { data } = await sb.from('bestiary_entries').select('name, protection, armor_name, shield_name').eq('group_id', chatGroupId).eq('name', who).limit(1);
@@ -443,8 +444,8 @@ async function attSheetFor() {
   if (!chatIsGM()) return null;
   const row = chatRoster.find(r => (r.name || '').trim().toLowerCase() === name.toLowerCase());
   if (!row) {
-    if (chatFindFoe(name)) return null;   // a foe: it attacks from its Beastiary entry (chatFoeAttackFlow)
-    throw new Error(`${name} has no character sheet (a temp character), so there is nothing for /att to attack from.`);
+    if (chatFindPostAsEntry(name)) return null;   // a foe or temp character: it attacks from its Beastiary entry (chatFoeAttackFlow)
+    throw new Error(`${name} has no character sheet or stat block, so there is nothing for /att to attack from.`);
   }
   const { data, error } = await sb.from('characters').select('id, data').eq('id', row.id).single();
   if (error || !data || !data.data) throw new Error(`Couldn't read ${name}'s sheet${error ? ': ' + error.message : ''}.`);
@@ -457,12 +458,12 @@ async function chatAttackFlow(throwIt) {
   const char = await attSheetFor();
   if (!char) {
     const sel = document.getElementById('chat-post-as');
-    const foe = sel && sel.value.startsWith(CHAT_AS_PREFIX) && chatIsGM() ? chatFindFoe(sel.value.slice(CHAT_AS_PREFIX.length)) : null;
+    const foe = sel && sel.value.startsWith(CHAT_AS_PREFIX) ? chatFindPostAsEntry(sel.value.slice(CHAT_AS_PREFIX.length)) : null;
     if (foe) {
       if (throwIt) throw new Error('/att throw is for a character sheet\'s weapons; a foe attacks with /att.');
       return chatFoeAttackFlow(foe);
     }
-    throw new Error('/att attacks as a character with a sheet: pick one of your characters under "Post as", or (as GM) an NPC or a foe.');
+    throw new Error('/att attacks as a character with a sheet: pick one of your characters under "Post as", a temp character you play, or (as GM) an NPC or a foe.');
   }
 
   // 1. the weapon: everything in hand, one choice per grip / throw
@@ -709,7 +710,7 @@ async function chatInitFlow(bonus) {
     if (!charRowId) { const r = chatRoster.find(x => (x.name || '').trim().toLowerCase() === who.trim().toLowerCase()); charRowId = r ? r.id : null; }
   } else if (v.startsWith(CHAT_AS_PREFIX)) {
     who = v.slice(CHAT_AS_PREFIX.length).trim();
-    foe = chatIsGM() ? chatFindFoe(who) : null;
+    foe = chatFindPostAsEntry(who);
   } else throw new Error('/init rolls for the "Post as" character: pick one first.');
 
   // the die and speed: the weapon (and grip, throw or missile) it acts with
