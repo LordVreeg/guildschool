@@ -297,14 +297,13 @@ async function renderGroupDetail(group) {
   const [{ data: roster, error: rErr }, { data: volumes, error: volErr }, { data: tempChars, error: tcErr }, { data: encounters, error: encListErr }] = await Promise.all([
     sb.from('group_roster').select('id, owner_id, name, is_npc, travel_order, trap_order, door_order, hp_damaged, hp_critical').eq('group_id', group.id),
     sb.from('group_note_volumes').select('id, title, start_seconds, end_seconds').eq('group_id', group.id).order('start_seconds', { ascending: true }),
-    // bestiary_entries RLS is scoped to created_by = auth.uid(), so this only
-    // ever returns rows for the GM who created them -- skip it for players
-    // rather than show a section that will always read empty for them.
-    group.myRole === 'gm'
-      ? sb.from('bestiary_entries').select('id, name, max_hp, current_hp, avg_hp').eq('group_id', group.id).eq('is_temp_pc', true).order('name', { ascending: true })
-      : Promise.resolve({ data: [], error: null }),
+    // Temp characters: the GM sees the ones they made (bestiary_entries RLS is
+    // scoped to created_by); a player sees only those the GM set them to play.
+    loadGroupTempChars(group.id, group.myRole === 'gm'),
     sb.from('combat_encounters').select('id, name, status, current_segment, updated_at').eq('group_id', group.id).order('updated_at', { ascending: false })
   ]);
+  // For "Played by": the group's players, by email, with their characters' names
+  const tempPlayers = isGM ? await loadGroupPlayersForTemp(group.id, roster || []) : [];
   const el = document.getElementById('group-detail');
   if (!el) return;
   if (rErr || volErr || tcErr || encListErr) {
@@ -431,9 +430,15 @@ async function renderGroupDetail(group) {
     ? tempChars.map(t => {
         const hp = t.current_hp != null ? t.current_hp : Math.round(t.avg_hp || 0);
         const maxHp = t.max_hp != null ? t.max_hp : Math.round(t.avg_hp || 0);
-        return `<li style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
+        const playedBy = isGM && tempPlayedBySupported ? `<select class="temp-played-by" title="The player who plays this temp character: they can run it in combat" onchange="setTempPlayedBy('${t.id}', this.value, '${group.id}')">
+            <option value="">Played by: nobody (GM)</option>
+            ${tempPlayers.map(p => `<option value="${p.id}" ${t.played_by === p.id ? 'selected' : ''}>Played by: ${escapeHtml(p.label)}</option>`).join('')}
+            ${t.played_by && !tempPlayers.some(p => p.id === t.played_by) ? `<option value="${t.played_by}" selected>Played by: someone no longer in the group</option>` : ''}
+          </select>` : '';
+        return `<li style="display:flex;align-items:center;gap:6px;margin-bottom:2px;flex-wrap:wrap">
         <span>${escapeHtml(t.name)}</span> <span style="color:var(--text-dim)">(${hp}/${maxHp} HP)</span>
         ${isGM ? `
+        ${playedBy}
         <button class="btn btn-dim" style="font-size:calc(10px * var(--fs));padding:1px 6px" onclick="openEditTempCharacter('${t.id}')">Edit</button>
         <button class="btn btn-dim" style="font-size:calc(10px * var(--fs));padding:1px 6px" onclick="deleteTempCharacter('${t.id}','${group.id}')">Delete</button>` : ''}
       </li>`;
@@ -485,9 +490,14 @@ async function renderGroupDetail(group) {
     ${isGM ? `
     <div class="form-group" style="margin-top:8px">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <label style="margin:0">Temp Characters${infoTip(`Quick stat blocks for players without a full character sheet yet -- used by the combat module.`)}</label>
+        <label style="margin:0">Temp Characters${infoTip(`Quick stat blocks for players without a full character sheet yet -- used by the combat module. "Played by" lets one of the group's players run it in combat (its initiative, HP, status and effects); you keep full control.`)}</label>
         <button class="btn btn-dim" style="font-size:calc(11px * var(--fs));padding:3px 8px" onclick="openNewTempCharacter('${group.id}')">Add Temp Character</button>
       </div>
+      <ul style="margin:4px 0 0 16px;padding:0;font-size:calc(13px * var(--fs))">${tempCharsHtml}</ul>
+      ${tempPlayedBySupported ? '' : '<div class="warn">To let a player play a temp character, an admin needs to run schema_v32_temp_character_player.sql in Supabase.</div>'}
+    </div>` : (tempChars || []).length ? `
+    <div class="form-group" style="margin-top:8px">
+      <label style="margin:0">Temp Characters You Play${infoTip(`The GM set you to play these. You can run them in combat: initiative, HP, status and effects.`)}</label>
       <ul style="margin:4px 0 0 16px;padding:0;font-size:calc(13px * var(--fs))">${tempCharsHtml}</ul>
     </div>` : ''}
     <div class="form-group" style="margin-top:8px">
@@ -580,6 +590,44 @@ async function removeRosterMember(characterId) {
   if (!await appConfirm(`Remove ${c && c.name ? c.name : 'this character'} from the group? The character itself is not deleted.`)) return;
   const { error } = await sb.rpc('gm_remove_character_from_group', { p_character_id: characterId });
   if (error) { appAlert('Failed to remove from group: ' + error.message); return; }
+  renderGroupModule();
+}
+
+// Temp characters for the group page. The GM gets every one they made for this
+// group (with played_by once schema_v32 is run); a player gets the ones they
+// play. tempPlayedBySupported is false until the played_by column exists.
+let tempPlayedBySupported = true;
+async function loadGroupTempChars(groupId, isGM) {
+  const base = 'id, name, max_hp, current_hp, avg_hp';
+  const q = cols => {
+    let x = sb.from('bestiary_entries').select(cols).eq('group_id', groupId).eq('is_temp_pc', true);
+    if (!isGM) x = x.eq('played_by', currentUser.id);
+    return x.order('name', { ascending: true });
+  };
+  let res = await q(base + ', played_by');
+  if (res.error && /played_by/.test(res.error.message || '')) {   // schema_v32 not run yet
+    tempPlayedBySupported = false;
+    return isGM ? q(base) : { data: [], error: null };
+  }
+  if (!res.error) tempPlayedBySupported = true;
+  return res;
+}
+// The group's players (not GMs) for "Played by": [{ id, label }], label = email (their characters).
+async function loadGroupPlayersForTemp(groupId, roster) {
+  const { data: members } = await sb.from('group_members').select('user_id, role').eq('group_id', groupId);
+  const ids = (members || []).filter(m => m.role !== 'gm').map(m => m.user_id);
+  if (!ids.length) return [];
+  const { data: profs } = await sb.from('profile_lookup').select('id, email').in('id', ids);
+  const emailOf = {};
+  for (const p of profs || []) emailOf[p.id] = p.email;
+  return ids.map(id => {
+    const chars = roster.filter(r => r.owner_id === id && !r.is_npc).map(r => r.name).filter(Boolean);
+    return { id, label: (emailOf[id] || 'a player') + (chars.length ? ` (${chars.join(', ')})` : '') };
+  }).sort((a, b) => a.label.localeCompare(b.label));
+}
+async function setTempPlayedBy(entryId, userId, groupId) {
+  const { error } = await sb.from('bestiary_entries').update({ played_by: userId || null }).eq('id', entryId);
+  if (error) { appAlert('Could not set who plays it: ' + error.message); }
   renderGroupModule();
 }
 

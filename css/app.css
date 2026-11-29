@@ -660,3 +660,5 @@ body.chat-dock-resizing #chat-dock iframe { pointer-events: none; }
 .sched-notice { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; padding: 6px 10px; border: 1px solid var(--gold-dim); background: var(--bg); color: var(--text); }
 .sched-notice.bad { border-color: var(--red-b); color: var(--red-b); }
 .sched-notice button { background: none; border: none; cursor: pointer; color: inherit; font-size: calc(14px * var(--fs)); }
+/* Group page: "Played by" on a temp character */
+.temp-played-by { font-size: calc(11px * var(--fs)); padding: 1px 4px; max-width: 280px; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); font-family: inherit; }

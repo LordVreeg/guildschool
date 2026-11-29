@@ -17,6 +17,12 @@ let actionTracksCache = [];
 let combatLogCache = [];
 let combatOwnerByCharId = {}; // character_id -> owner_id, for this encounter's home group
 let combatPcCharIds = new Set(); // character_ids of the group's characters -- player characters and NPCs -- whose initiative every player can see
+let combatMyTempEntryIds = new Set(); // Beastiary ids of the temp characters this user plays (schema_v32 "Played by")
+// Is this combatant yours to run: your own character, or a temp character the GM set you to play.
+function combatIsMine(c) {
+  return !!c && ((!!c.character_id && combatOwnerByCharId[c.character_id] === currentUser.id)
+    || (!!c.bestiary_entry_id && combatMyTempEntryIds.has(c.bestiary_entry_id)));
+}
 // Bumped at the start of every renderEncounterModule() call; a call only
 // commits its fetched data / repaints if it's still the most recent one by
 // the time its fetches finish. Without this, two edits fired in quick
@@ -159,6 +165,10 @@ async function renderEncounterModule(opts) {
     combatantIds.length ? sb.from('combat_action_tracks').select('*').in('combatant_id', combatantIds) : Promise.resolve({ data: [], error: null }),
     sb.from('combat_log_entries').select('*').eq('encounter_id', enc.id).order('created_at', { ascending: false }).limit(40)
   ]);
+  // the temp characters you play (an error just means schema_v32 isn't run yet: none)
+  const tempIds = combatantRows.some(c => c.bestiary_entry_id)
+    ? await sb.from('bestiary_entries').select('id').eq('played_by', currentUser.id).then(r => new Set((r.data || []).map(x => x.id)), () => new Set())
+    : new Set();
   if (!stillCurrent()) return;
   if (tErr || lErr) {
     document.getElementById('main').innerHTML = `<div class="panel"><div class="panel-body" style="color:var(--red-b)">Failed to load combat: ${escapeHtml((tErr||lErr).message)}</div></div>`;
@@ -209,6 +219,7 @@ async function renderEncounterModule(opts) {
   combatantsCache = combatantRows;
   combatOwnerByCharId = ownerByCharId;
   combatPcCharIds = pcCharIds;
+  combatMyTempEntryIds = tempIds;
   actionTracksCache = tracks || [];
   combatLogCache = log || [];
   encounterIsGM = isGM;
@@ -247,10 +258,10 @@ function encounterViewHtml(enc, isGM) {
   for (const c of combatantsCache) if (c.character_id) owners[c.character_id] = 'another-player';
   if (rowId) owners[rowId] = currentUser.id;
   combatPreviewWho = { name: char ? charDisplayName(char) : '', inFight: !!rowId && combatantsCache.some(c => c.character_id === rowId) };
-  const keep = [combatFoeXp, combatFoeType, combatFoeEntry, combatOwnerByCharId];
-  combatFoeXp = {}; combatFoeType = {}; combatFoeEntry = {}; combatOwnerByCharId = owners;
+  const keep = [combatFoeXp, combatFoeType, combatFoeEntry, combatOwnerByCharId, combatMyTempEntryIds];
+  combatFoeXp = {}; combatFoeType = {}; combatFoeEntry = {}; combatOwnerByCharId = owners; combatMyTempEntryIds = new Set();
   try { return renderEncounterHtml(enc, false); }
-  finally { [combatFoeXp, combatFoeType, combatFoeEntry, combatOwnerByCharId] = keep; }
+  finally { [combatFoeXp, combatFoeType, combatFoeEntry, combatOwnerByCharId, combatMyTempEntryIds] = keep; }
 }
 function toggleCombatPlayerPreview() {
   if (!encounterCache || !encounterIsGM) return;
@@ -426,7 +437,7 @@ function combatantStatusColor(cur, max) {
 }
 
 function combatantHpBadge(c, isGM) {
-  const mine = !!(c.character_id && combatOwnerByCharId[c.character_id] === currentUser.id);
+  const mine = combatIsMine(c);
   // Collegium's whole point is that Physical and Endurance mean different
   // things -- 0 Physical with Endurance left is a real emergency, the
   // reverse isn't -- so a merged total can't drive status color/dead the
@@ -459,12 +470,14 @@ function renderEncounterHtml(enc, isGM) {
   // for their own linked character -- everyone else collapses to a bare
   // name and the existing color-coded HP status. No separate per-field
   // toggles; "can edit it" and "can see its detail" are the same question.
-  const canEditCombatant = (c) => isGM || !!(c && c.character_id && combatOwnerByCharId[c.character_id] === currentUser.id);
+  const canEditCombatant = (c) => isGM || combatIsMine(c);
   // The one exception to that rule: the party -- the group's player
   // characters and NPCs. Every player sees where they stand in the Turn Order
   // (their segment, action type and intended action, and timed effects on
   // them); foes stay hidden. Only their owner or the GM can change anything.
-  const canSeeInitiative = (c) => canEditCombatant(c) || !!(c && c.character_id && combatPcCharIds.has(c.character_id));
+  // Temp characters on the Party team count as the party too.
+  const canSeeInitiative = (c) => canEditCombatant(c) || !!(c && c.character_id && combatPcCharIds.has(c.character_id))
+    || !!(c && !c.character_id && c.bestiary_entry_id && !isFoeCombatant(c));
   // A combatant's overall state -- active/waiting/incapacitated/killed --
   // set by hand (GM or the owning player), never inferred from HP. Legacy
   // rows with no status yet default to 'active'.
@@ -1013,7 +1026,7 @@ function openAddEffectModal(combatantId) {
   const now = encounterCache ? encounterCache.current_segment : 0;
   // Same rule as the cards: the GM can touch everyone, a player only their
   // own character (that's all the database lets them write to).
-  const editable = combatantsCache.filter(c => encounterIsGM || !!(c.character_id && combatOwnerByCharId[c.character_id] === currentUser.id));
+  const editable = combatantsCache.filter(c => encounterIsGM || combatIsMine(c));
   const teams = [...new Set(editable.map(c => (c.team || '').trim()).filter(Boolean))];
   const targetsHtml = editable.map(c => `<label style="display:flex;align-items:baseline;gap:6px;cursor:pointer;font-size:calc(13px * var(--fs))">
       <input type="checkbox" class="eff-target-cb" data-id="${c.id}" data-team="${escapeHtml((c.team || '').trim())}" ${c.id === combatantId ? 'checked' : ''}>
@@ -1083,7 +1096,7 @@ async function removeEffect(combatantId, idx) {
 async function removeEffectEverywhere(effectId) {
   const results = await Promise.all(combatantsCache
     .filter(c => (c.effects || []).some(e => e.effect_id === effectId))
-    .filter(c => encounterIsGM || !!(c.character_id && combatOwnerByCharId[c.character_id] === currentUser.id))
+    .filter(c => encounterIsGM || combatIsMine(c))
     .map(c => sb.from('combat_combatants').update({ effects: c.effects.filter(e => e.effect_id !== effectId) }).eq('id', c.id)));
   const failed = results.find(r => r.error);
   if (failed) { appAlert('Failed to remove effect: ' + failed.error.message); return; }

@@ -357,3 +357,14 @@ a name, loading a saved one and ending a session need `chat_sessions`, made by
 `schema_v31_chat_sessions.sql`, run once in the Supabase SQL Editor (after
 schema_v30). Until it is run, the dialog shows a note and keeps Save and Load
 disabled. The SQL file lives in `GS Tool\`, not in this repo.
+
+## "Played by" on temp characters needs schema_v32
+
+On a group page the GM can pick which player plays each temp character. That
+player can then run it in combat (initiative tracks, HP, status, target,
+effects) and sees it on the group page. This needs the `played_by` column and
+access rules from `schema_v32_temp_character_player.sql`, run once in the
+Supabase SQL Editor (after schema_v31). Until it is run the GM sees a note
+instead of the "Played by" dropdown. Posting as a temp character in the chat is
+not done yet: the chat's database trigger decides who may post under which
+name, and its SQL isn't in this repo. The SQL file lives in `GS Tool\`.
