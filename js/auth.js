@@ -85,7 +85,17 @@ function guildBlurbKey(name) {
   const locales = new Set(['igbar', 'ocodig', 'hopiton', 'miston']);
   return s.replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(w => w && !stop.has(w) && !locales.has(w)).join(' ');
 }
-function guildBlurb(name) { return GUILD_BLURBS[guildBlurbKey(name)] || ''; }
+// The same school under another name: a guild listed as "Church of Vernidale" is the
+// wiki's "Church of the Green Mother (Vernidale)", and so on. Key -> the blurb's key.
+const GUILD_BLURB_ALIASES = {
+  'church vernidale': 'church green mother',
+  'church ishma': 'church fortune',
+  'holder s straight way': 'holders straight way'
+};
+function guildBlurb(name) {
+  const key = guildBlurbKey(name);
+  return GUILD_BLURBS[key] || GUILD_BLURBS[GUILD_BLURB_ALIASES[key]] || '';
+}
 function guildBlurbOrPlaceholder(name) { return guildBlurb(name) || GUILD_BLURB_PLACEHOLDER; }
 const GUILD_BLURBS = {
   "alt school magic": "To create a cooperative magic school that is not under the heel of the huge Collegiom Arcana.",
@@ -104,11 +114,13 @@ const GUILD_BLURBS = {
   "church hosting": "To promote the teachings of the Lord of the Hosting, and to be part of the organic network they believe each population center to be.",
   "church hunt": "To grow the rights of the individual, the grow the forests, and to ennoble the hunt.",
   "collegium arcana": "The Collegium Arcana wishes to have every non-church aligned caster under their control and umbrella.",
+  "collegium tortoris": "Seeming to be coming to an end: the mother branch was thought destroyed, and a messenger from the re-awakened north has sent the old men looking for new blood. A fraternal order (the Guild of Torturers and Executioners) that only mixes with the Steel Libram or a church. The local group started about 350 years ago and has been underground since 640 RON; only one omwo~ and four human old men are left, but they are still fell and dangerous, with some of the best pure assassination skills in the world, and hard to qualify for. Unknown in town, except to the Frigid Song and the Steel Libram.",
   "corobar s iron way": "To create educated, uniquely skilled warriors to grow with a house of nobility, to bring honor to the Way.",
   "defenders land": "To create a harmony with the people living on the waking dream and the creatures that exist in it.",
   "defenders land madrak": "To create a harmony with the people living on the waking dream and the creatures that exist in it.",
   "dire tones bardic consortium": "To explore the grim mysteries hidden in the tortured mind of the poetic... to wear black, smoke cloves, and play music, while being depressed...and to wear all black and dye the hair black and have sort of romantic ideal of the undead.",
   "eye": "The Eye is one of the three large multinational Thieves' Guilds in the Continent of Celtricia. Control of turf, and extraction.",
+  "ferrin hold": "Literally, to defend the poor and to give justice. A knighthood that grew out of the Hallencoon family: in 810 RON Jarmak Hallencoon started it to defend the weak and unfortunate in the Northern Argussian Marches. It has waxed and waned since, but the Hallencoons made sure they don't worry about wealth. Only three branches: Igbar, Recum and Walker's Glory. Popular, with lots of connections.",
   "frigid song": "To create the present in bardic terms that will become history.",
   "green flame": "To Support the Eye of Igbar and provide magical and alchemical backing for them.",
   "greta s words": "Building a school of words and thought. Greta (fem gnome) was once a sage from the Order of Stenron, in the Steel Circle. She tired of the political and martial dimensions of the work, and left. In 885 RON, she started her own school, and she has a great partnership (and library privileges) at the Steel Libram. She specializes in the lore of Ogrillites and of the Astrikons.",
@@ -118,6 +130,7 @@ const GUILD_BLURBS = {
   "hunters shade": "To track and hunt and husband the giant beasts of Verbren; to martially protect those ways that mankind uses to traverse the forest.",
   "intrepid engineers": "To teach the basics of engineering and the applications of same while warning the students of the possibilities.",
   "kankenbyte surnaste": "To mix physics and magic, and build the best of both. A pure Makersguild that left the Collegium Arcana's Order of the Kankenbyte (an older Artificer order, known there as the Gearheads) and is attached only to the Order. The Surnaste subgroup is about 30 years old and exists only in Trabler and Silverwood. Barely known, they often work with the Alternative School.",
+  "karin machination": "Three-fold: to protect the members of the Eye and be their strong, slaying arm; to destroy the Blackstripe guild of Heliopolis; and to maintain the secrecy of all members of the machination. A part of the Eye of Igbar, with private, secret membership only. It takes its name from Karin Beechhurst (female Hybern Klaxik), leader of a small guild of slayers that allied with the Eye when Kasarak first came to Igbar. She went to the Void in 890, and her guild became the strong arm of the Eye, part muscle, part knife. Inside the Eye the enforcement arm is called the 'Pinkeye', but the knowledgeable of Igbar still call it the Karin Machination. Especially strong in the Harou districts of Igbar.",
   "manxian lancers": "Guarding the property and caravans of the Rexians.",
   "mysteriarchs lathe": "Insulated, they seek to counteract the dragonriders and to track and keep count on sauroid influence.",
   "order stenron": "The Order began as a means to fight the humanoids and undead that threaten every civilized locale. They spend times on short and long patrols with the town. They are decent trackers and have some member with earth and animist void abilities.",
