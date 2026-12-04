@@ -199,6 +199,75 @@ Then either:
 Until then: remove the character from its encounters on the Combat page
 (the GM can do this), then delete it.
 
+## Spells
+
+### The cast sequence is buggy, especially Skip and re-rolling
+
+Reported 2026-12-03, not yet investigated in detail. Casting a spell runs
+through several popups in `js/mutations.js`: the Cast popup
+(`openSpellCastModal` → `renderHardcastModal`), then Resolve
+(`openSpellResolveModal`: the GM's d50 sets the target, the caster rolls
+d100 at or under it), then, on a success for a character in a group, Mark
+duration (`openMarkDurationModal`). The whole flow needs work, and Skip and
+re-rolling most of all.
+
+Things to look at:
+
+- **Skip** (`skipSpellResolve`) just drops the cast and closes the popup:
+  no experience is added, no duration is offered, and it isn't clear what
+  happens to spell points already spent by then.
+- **Re-rolling:** the Roll d50 and Roll d100 buttons can be pressed again
+  and again, and the boxes can be retyped, so a roll is never locked in and
+  a failure can be rolled away before Confirm. Nothing records or shows
+  earlier rolls.
+- The cast's state (`hardcastState`) is one shared object across the
+  popups, so closing or reopening one part way through may leave it stale.
+
+## Coinage
+
+### Coinage value calculation needs to be added
+
+Reported 2026-12-03. `data/coinage.json` lists the five coins (Strips,
+Children, Goodwives, Horn, Unicorns) with each one's worth in Horn
+(0.005 / 0.05 / 0.5 / 1 / 5). Today the only use of that is when a coin is
+added to the inventory: `applyCoinType` in `js/mutations.js` sets the item's
+Worth to the coin's worth in Horn, and the Inventory's Total Worth adds up
+worth × quantity.
+
+Still to add: working out what a character's money is worth (totals per
+coin and in Horn, and back the other way into coins), and checking that
+item worths from the catalogs are in the same unit as the coins.
+
+## Group inventory
+
+### Item notes are lost going into or out of the group inventory
+
+Reported 2026-12-03, not yet investigated. An item's notes don't survive
+being given to the group's inventory, or coming back out of it to a
+character.
+
+Where to start, in `js/group-inventory.js`: `groupItemPayload` (into the
+group) and `itemLeavingGroup` (out to a character) deep-copy the whole item
+and only drop place-related fields, so on the face of it they keep `notes`.
+Worth checking:
+
+- **Give to Group** (`giveItemToGroup`, from the item's ✎ popup) sends the
+  saved item, not the popup's draft, so notes typed in that same popup
+  before giving it are never saved.
+- Whether the group's item editor, Accept, or the GM's → Group move rebuild
+  the item without its notes.
+- Whether the "delivery" path in `syncGroupItemsForMyCharacters` keeps them.
+
+### Players can't delete or drop a group item
+
+Requested 2026-12-03. On the Group Inventory page only the GM gets a ✕ to
+delete an item (`deleteGroupItem` in `js/group-inventory.js`); a player has
+no way to delete or drop one, e.g. to throw away something used up or left
+behind. Still to decide: who may do it (any group member, or only the one
+it's assigned to) and whether "drop" should leave a record, such as a group
+log note. Supabase's rules on `group_items` may also only allow the GM to
+delete rows, in which case they need changing too.
+
 ## Local development
 
 - **Opening `index.html` straight from disk doesn't work.** The app fetches
