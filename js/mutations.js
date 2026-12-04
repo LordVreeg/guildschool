@@ -1455,6 +1455,7 @@ async function finishSpellCastWithDuration() {
         cast_at_seconds: castAt, expires_at_seconds: castAt + durationSeconds
       });
       if (error) appAlert('Cast succeeded, but failed to save the duration flag: ' + error.message);
+      activeSpellsCache.at = 0;   // General Info's Active Spells shows it straight away
     }
   }
   hardcastState = null;

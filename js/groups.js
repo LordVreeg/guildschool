@@ -22,6 +22,20 @@ const RON_SEC_PER_DAY = RON_SEC_PER_HOUR * RON_HOURS_PER_DAY;                 //
 const RON_SEC_PER_MONTH_BLOCK = RON_SEC_PER_DAY * (RON_DAYS_PER_MONTH + 1);   // 4,831,200 (60 days + 1 Lithe day)
 const RON_SEC_PER_YEAR = RON_SEC_PER_MONTH_BLOCK * 6;                         // 28,987,200
 
+// A span of in-game time, largest units first: "2 days, 5 hours", "40 minutes".
+function ronDurationText(seconds) {
+  if (seconds < RON_SEC_PER_MIN) return 'under a minute';
+  const units = [['day', RON_SEC_PER_DAY], ['hour', RON_SEC_PER_HOUR], ['minute', RON_SEC_PER_MIN]];
+  const parts = [];
+  let s = seconds;
+  for (const [name, size] of units) {
+    const n = Math.floor(s / size);
+    s -= n * size;
+    if (n) parts.push(`${n.toLocaleString()} ${name}${n === 1 ? '' : 's'}`);
+    if (parts.length === 2) break;
+  }
+  return parts.join(', ');
+}
 function ronFromSeconds(totalSeconds) {
   let s = totalSeconds;
   const year = Math.floor(s / RON_SEC_PER_YEAR); s -= year * RON_SEC_PER_YEAR;

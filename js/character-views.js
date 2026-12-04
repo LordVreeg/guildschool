@@ -122,6 +122,37 @@ ST×90 + HE×10 + (Basic Move skval×10) + (Ignore Encumbrance skval×10)`;
     </div>`;
 }
 
+// General Info's Active Spells: this character's marked spell durations
+// (character_spell_effects) that haven't ended on its group's clock. The page
+// redraws after every edit, so the last result is reused for 30 seconds.
+let activeSpellsCache = { appId: null, at: 0, html: '' };
+async function loadActiveSpells() {
+  const appId = state.activeChar;
+  const char = state.characters[appId];
+  const rowId = charRowIds[appId];
+  const groupId = char && char.playGroupId;
+  const draw = (html, keep) => {
+    if (keep) activeSpellsCache = { appId, at: Date.now(), html };
+    const el = document.getElementById('active-spells');
+    if (el && state.activeChar === appId) el.innerHTML = html;
+  };
+  const none = '<div class="note">No active spells.</div>';
+  if (!rowId || !groupId) { draw(none); return; }
+  if (activeSpellsCache.appId === appId && Date.now() - activeSpellsCache.at < 30000) { draw(activeSpellsCache.html); return; }
+  const [{ data: grp, error: gErr }, { data: effects, error: eErr }] = await Promise.all([
+    sb.from('groups').select('clock_seconds').eq('id', groupId).maybeSingle(),
+    sb.from('character_spell_effects').select('id, spell_name, expires_at_seconds').eq('character_id', rowId).order('expires_at_seconds', { ascending: true })
+  ]);
+  if (gErr || eErr) { draw(`<div class="warn">Couldn't load active spells: ${escapeHtml((gErr || eErr).message)}</div>`); return; }
+  const now = grp ? grp.clock_seconds : 0;
+  const active = (effects || []).filter(e => e.expires_at_seconds > now);
+  if (!active.length) { draw(none, true); return; }
+  draw(`<table class="skill-table">
+    <thead><tr><th>Spell</th><th>Time left</th></tr></thead>
+    <tbody>${active.map(e => `<tr><td>${escapeHtml(e.spell_name || '(unnamed)')}</td><td>${ronDurationText(e.expires_at_seconds - now)}</td></tr>`).join('')}</tbody>
+  </table>`, true);
+}
+
 function renderGeneralModule() {
   const char = state.characters[state.activeChar];
   if (!char) return;
@@ -284,6 +315,10 @@ function renderGeneralModule() {
       </div>
 
       <hr class="divider">
+      <div style="font-size:calc(11px * var(--fs));color:var(--gold-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Active Spells${infoTip('Spells cast with "Mark duration?" ticked. Time left runs on the group\'s clock (Reckoning of Nebler), so it only goes down when the GM advances time.')}</div>
+      <div id="active-spells"><div class="note">Loading…</div></div>
+
+      <hr class="divider">
       <div style="font-size:calc(11px * var(--fs));color:var(--gold-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Notes</div>
       <div class="form-group" style="margin-bottom:10px"><label>History</label>
         <textarea class="w-full" rows="4" style="resize:vertical" onchange="updateChar('historyNotes',this.value)">${char.historyNotes||''}</textarea>
@@ -295,6 +330,7 @@ function renderGeneralModule() {
 
     </div>
   </div>`;
+  loadActiveSpells();
 
   // welcomeShown is only ever explicitly set to false at character creation
   // (see createChar), so older characters that predate this field (where
