@@ -574,7 +574,7 @@ function confirmItemCast() {
   renderItemSpellPage();
   if (char.playGroupId) {
     const def = SPELLS.find(x => x.name === sp.name && x.school === sp.school);
-    hardcastState = { spellName: sp.name, duration: spellDurationText(def && def.duration, sp.level), fromItem: it.name || 'an item', level: sp.level };
+    hardcastState = { spellName: sp.name, duration: spellDurationText(def && def.duration, sp.level), rawDuration: (def && def.duration) || '', durationLevel: sp.level, fromItem: it.name || 'an item', level: sp.level };
     openMarkDurationModal();
   } else closeModal();
 }
@@ -958,10 +958,15 @@ function openHardcastModal(spellbookIdx) {
 // plaque in the inventory (fromItem = { itemIdx, spellIdx, itemName, level }; that
 // spell is used up when the cast goes ahead).
 function openSpellCastModal(catalogEntry, castMode, fromItem) {
+  // The duration at the caster's spell level, as the Spells page shows it
+  // (an item's spell at the item's level).
+  const char = state.characters[state.activeChar];
+  const level = fromItem ? fromItem.level : (char ? spellLevel(char, catalogEntry.school) : 0);
   hardcastState = {
     spellName: catalogEntry.name, school: catalogEntry.school, baseCosts: {...catalogEntry.costs},
     majorPool: SPELL_SCHOOL_TO_POOL[catalogEntry.school], spellSuccessBase: parseFloat(catalogEntry.spellSuccess) || 0,
-    duration: catalogEntry.duration || '',
+    rawDuration: catalogEntry.duration || '', durationLevel: level,
+    duration: catalogEntry.duration ? spellDurationText(catalogEntry.duration, level) : '',
     castMode,
     castItem: fromItem || null,
     substitute: {}, // { 'Death SP': true/false } — hardcast only
@@ -1409,28 +1414,32 @@ function confirmSpellResolve() {
 
 // Only reachable on a successful cast for a character linked to a group --
 // no group means nowhere to show the flag, so there's nothing to mark
-// against. The player reads the spell's own duration text (shown here for
-// reference) and enters the result themselves rather than the app trying
-// to parse it (durations are free text and wildly inconsistent).
+// against. The amount and unit start at the spell's duration at the caster's
+// level when its text can be worked out (it's free text, so not always);
+// otherwise at 1 hour for the player to set from the duration shown.
+const MARK_DURATION_UNITS = [[4752000, 'Goesi (60 days)'], [633600, 'Hawaaks (8 days)'], [79200, 'Days'], [3600, 'Hours'], [60, 'Minutes']];
+function markDurationDefault(seconds) {
+  if (!(seconds > 0)) return { amount: 1, unit: 3600 };
+  // the biggest unit it fills a whole number of; else minutes (rounded up)
+  for (const [unit] of MARK_DURATION_UNITS) if (seconds >= unit && seconds % unit === 0) return { amount: seconds / unit, unit };
+  return { amount: Math.max(1, Math.ceil(seconds / 60)), unit: 60 };
+}
 function openMarkDurationModal(roll) {
   const hs = hardcastState;
   if (!hs) return;
+  const dflt = markDurationDefault(spellDurationSeconds(hs.rawDuration, hs.durationLevel || 0));
   openModal(`
     <h3>${escapeHtml(hs.spellName)} — Success!</h3>
-    <div class="note">${hs.fromItem ? `Cast from ${escapeHtml(hs.fromItem)} at level ${hs.level}.` : `Rolled ${roll} against a target of ${hs.finalTarget} (${hs.totalSuccess}% + GM d50 ${hs.gmRoll}).`}${hs.duration ? ` Listed duration: ${escapeHtml(hs.duration)}` : ''}</div>
+    <div class="note">${hs.fromItem ? `Cast from ${escapeHtml(hs.fromItem)} at level ${hs.level}.` : `Rolled ${roll} against a target of ${hs.finalTarget} (${hs.totalSuccess}% + GM d50 ${hs.gmRoll}).`}${hs.duration ? ` Duration: ${escapeHtml(hs.duration)}` : ''}</div>
     <label style="display:flex;align-items:center;gap:6px;cursor:pointer;margin-bottom:8px">
       <input type="checkbox" id="mark-duration-check" checked onchange="document.getElementById('mark-duration-fields').style.display=this.checked?'flex':'none'">
       Mark duration?
     </label>
     <div id="mark-duration-fields" class="form-row" style="display:flex">
-      <div class="form-group"><label>Amount</label><input type="number" id="mark-duration-amt" class="w-sm" value="1" min="0"></div>
+      <div class="form-group"><label>Amount</label><input type="number" id="mark-duration-amt" class="w-sm" value="${dflt.amount}" min="0" step="any"></div>
       <div class="form-group"><label>Unit</label>
         <select id="mark-duration-unit">
-          <option value="60">Minutes</option>
-          <option value="3600" selected>Hours</option>
-          <option value="79200">Days</option>
-          <option value="633600">Hawaaks (8 days)</option>
-          <option value="4752000">Goesi (60 days)</option>
+          ${MARK_DURATION_UNITS.slice().reverse().map(([sec, label]) => `<option value="${sec}" ${sec === dflt.unit ? 'selected' : ''}>${label}</option>`).join('')}
         </select>
       </div>
     </div>

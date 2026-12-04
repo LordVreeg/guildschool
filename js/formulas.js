@@ -494,18 +494,19 @@ const DURATION_UNITS = [
   [/^(h|hr|hrs|hour|hours)$/, 'sec', 3600],
   [/^(d|day|days)$/, 'day', 1],
 ];
-function evalSpellDuration(text, level) {
-  const raw = String(text || '').trim();
-  const t = raw.toLowerCase()
+// Reads a duration formula: { kind: 'sec' | 'day', total, perLevel } with the
+// per-level terms multiplied by level, or null if it can't be read.
+function parseSpellDuration(text, level) {
+  const t = String(text || '').trim().toLowerCase()
     .replace(/([a-z])plev\b/g, '$1 plev') // "5 minplev"
     .replace(/\s*(\/|-)?\s*\b(plev|p\.?\s*lev(el)?|per\s+lev(el)?(\s+of\s+the\s+caster)?|\/lev(el)?)\b\.?/g, '@')
     .replace(/\s*\/\s*@/g, '@');
-  if (!t.includes('@')) return '';
+  if (!t) return null;
   const terms = t.split('+').map(x => x.trim());
   const parsed = [];
   for (const term of terms) {
     const m = term.match(/^(\d+(?:\.\d+)?)\s*([a-z]*)\s*(@)?$/);
-    if (!m) return '';
+    if (!m) return null;
     parsed.push({ n: parseFloat(m[1]), unit: m[2], perLevel: !!m[3] });
   }
   // A bare number takes the unit of the next term ("10 +5 min plev")
@@ -513,11 +514,24 @@ function evalSpellDuration(text, level) {
   let kind = null, total = 0;
   for (const p of parsed) {
     const u = DURATION_UNITS.find(([re]) => re.test(p.unit));
-    if (!u) return '';
-    if (kind && kind !== u[1]) return '';
+    if (!u) return null;
+    if (kind && kind !== u[1]) return null;
     kind = u[1];
     total += p.n * u[2] * (p.perLevel ? level : 1);
   }
+  return { kind, total, perLevel: parsed.some(p => p.perLevel) };
+}
+// A spell's duration at a level, in in-game seconds (a day is a Celtricia
+// day of 22 hours), or null if the text can't be read.
+function spellDurationSeconds(text, level) {
+  const d = parseSpellDuration(text, level);
+  if (!d) return null;
+  return d.kind === 'day' ? d.total * RON_SEC_PER_DAY : d.total;
+}
+function evalSpellDuration(text, level) {
+  const d = parseSpellDuration(text, level);
+  if (!d || !d.perLevel) return '';
+  const { kind, total } = d;
   if (kind === 'day') { const d = Math.round(total * 10) / 10; return `${d} day${d === 1 ? '' : 's'}`; }
   let secs = Math.round(total);
   const h = Math.floor(secs / 3600); secs -= h * 3600;
