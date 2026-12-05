@@ -9,7 +9,7 @@
     "dividing_die": 6,
     "real_min": 0.17,
     "max_dam": 10,
-    "av_dam": 5.08,
+    "av_dam": 2.25,
     "compatible_with": "Crossbow"
   },
   {
@@ -22,7 +22,7 @@
     "dividing_die": 6,
     "real_min": 0.17,
     "max_dam": 10,
-    "av_dam": 5.08,
+    "av_dam": 2.25,
     "compatible_with": "Bows"
   },
   {
@@ -35,7 +35,7 @@
     "dividing_die": 6,
     "real_min": 0.33,
     "max_dam": 12,
-    "av_dam": 6.17,
+    "av_dam": 2.86,
     "compatible_with": "Bows"
   },
   {
@@ -48,7 +48,7 @@
     "dividing_die": 6,
     "real_min": 0.33,
     "max_dam": 12,
-    "av_dam": 6.17,
+    "av_dam": 2.86,
     "compatible_with": "Bows"
   },
   {
@@ -61,7 +61,7 @@
     "dividing_die": 6,
     "real_min": 0.5,
     "max_dam": 13,
-    "av_dam": 6.75,
+    "av_dam": 3.27,
     "compatible_with": "Bows"
   },
   {
@@ -74,7 +74,7 @@
     "dividing_die": 6,
     "real_min": 0.67,
     "max_dam": 16,
-    "av_dam": 8.33,
+    "av_dam": 4.08,
     "compatible_with": "Bows"
   },
   {
@@ -87,7 +87,7 @@
     "dividing_die": 10,
     "real_min": 1.7,
     "max_dam": 17,
-    "av_dam": null,
+    "av_dam": 4.1,
     "compatible_with": "Sling",
     "threat_range": -1
   }

@@ -21,7 +21,7 @@
     "dividing_die": 8,
     "real_min": 1.38,
     "max_dam": 21,
-    "av_dam": 11.19
+    "av_dam": 5.44
   },
   {
     "category": "Axes",
@@ -45,7 +45,7 @@
     "dividing_die": 8,
     "real_min": 1.75,
     "max_dam": 24,
-    "av_dam": 12.88
+    "av_dam": 6.45
   },
   {
     "category": "Axes",
@@ -69,7 +69,7 @@
     "dividing_die": 6,
     "real_min": 2.5,
     "max_dam": 24,
-    "av_dam": 13.25
+    "av_dam": 7.96
   },
   {
     "category": "Axes",
@@ -93,7 +93,7 @@
     "dividing_die": 8,
     "real_min": 1.63,
     "max_dam": 25,
-    "av_dam": 13.31
+    "av_dam": 6.45
   },
   {
     "category": "Axes",
@@ -117,7 +117,7 @@
     "dividing_die": 6,
     "real_min": 2.67,
     "max_dam": 26,
-    "av_dam": 14.33
+    "av_dam": 8.57
   },
   {
     "category": "Axes",
@@ -141,7 +141,7 @@
     "dividing_die": 6,
     "real_min": 2.83,
     "max_dam": 27,
-    "av_dam": null
+    "av_dam": 8.98
   },
   {
     "category": "Axes",
@@ -165,7 +165,7 @@
     "dividing_die": 6,
     "real_min": 3.17,
     "max_dam": 28,
-    "av_dam": 15.58
+    "av_dam": 9.6
   },
   {
     "category": "Axes",
@@ -189,7 +189,7 @@
     "dividing_die": 6,
     "real_min": 3.17,
     "max_dam": 28,
-    "av_dam": 15.58
+    "av_dam": 9.6
   },
   {
     "category": "Axes",
@@ -213,7 +213,7 @@
     "dividing_die": 5,
     "real_min": 3.8,
     "max_dam": 28,
-    "av_dam": 15.9
+    "av_dam": 10.73
   },
   {
     "category": "Axes",
@@ -237,7 +237,7 @@
     "dividing_die": 5,
     "real_min": 4,
     "max_dam": 31,
-    "av_dam": 17.5
+    "av_dam": 11.64
   },
   {
     "category": "Axes",
@@ -261,7 +261,7 @@
     "dividing_die": 5,
     "real_min": 4,
     "max_dam": 34,
-    "av_dam": 19
+    "av_dam": 12.33
   },
   {
     "category": "Axes",
@@ -285,7 +285,7 @@
     "dividing_die": 5,
     "real_min": 4,
     "max_dam": 35,
-    "av_dam": 19.5
+    "av_dam": 12.56
   },
   {
     "category": "Axes",
@@ -309,7 +309,7 @@
     "dividing_die": 4,
     "real_min": 5.5,
     "max_dam": 37,
-    "av_dam": 21.25
+    "av_dam": 15.36
   },
   {
     "category": "Axes",
@@ -333,7 +333,7 @@
     "dividing_die": 5,
     "real_min": 3.9,
     "max_dam": 29,
-    "av_dam": 16.5
+    "av_dam": 11.19
   },
   {
     "category": "Blunt",
@@ -357,7 +357,7 @@
     "dividing_die": 6,
     "real_min": 0.5,
     "max_dam": 8,
-    "av_dam": 4.25
+    "av_dam": 2.25
   },
   {
     "category": "Blunt",
@@ -381,7 +381,7 @@
     "dividing_die": 8,
     "real_min": 1.25,
     "max_dam": 17,
-    "av_dam": 9.13
+    "av_dam": 4.59
   },
   {
     "category": "Blunt",
@@ -405,7 +405,7 @@
     "dividing_die": 6,
     "real_min": 2,
     "max_dam": 18,
-    "av_dam": 10
+    "av_dam": 6.12
   },
   {
     "category": "Blunt",
@@ -429,7 +429,7 @@
     "dividing_die": 6,
     "real_min": 2.16,
     "max_dam": 19,
-    "av_dam": null
+    "av_dam": 6.53
   },
   {
     "category": "Blunt",
@@ -453,7 +453,7 @@
     "dividing_die": 6,
     "real_min": 2,
     "max_dam": 22,
-    "av_dam": 12
+    "av_dam": 6.94
   },
   {
     "category": "Blunt",
@@ -477,7 +477,7 @@
     "dividing_die": 5,
     "real_min": 3,
     "max_dam": 29,
-    "av_dam": 16
+    "av_dam": 10.5
   },
   {
     "category": "Blunt",
@@ -501,7 +501,7 @@
     "dividing_die": 5,
     "real_min": 3.2,
     "max_dam": 30,
-    "av_dam": 16.6
+    "av_dam": 10.5
   },
   {
     "category": "Blunt",
@@ -525,7 +525,7 @@
     "dividing_die": 5,
     "real_min": 3.2,
     "max_dam": 34,
-    "av_dam": 18.6
+    "av_dam": 11.42
   },
   {
     "category": "Blunt",
@@ -573,7 +573,7 @@
     "dividing_die": 4,
     "real_min": 4.25,
     "max_dam": 35,
-    "av_dam": 19.63
+    "av_dam": 13.54
   },
   {
     "category": "Blunt",
@@ -597,7 +597,7 @@
     "dividing_die": 4,
     "real_min": 5.75,
     "max_dam": 38,
-    "av_dam": 21.88
+    "av_dam": 15.89
   },
   {
     "category": "Bows",
@@ -621,7 +621,7 @@
     "dividing_die": 10,
     "real_min": 1.2,
     "max_dam": 23,
-    "av_dam": 12.1
+    "av_dam": 5.13
   },
   {
     "category": "Bows",
@@ -645,7 +645,7 @@
     "dividing_die": 10,
     "real_min": 1.3,
     "max_dam": 27,
-    "av_dam": 14.15
+    "av_dam": 5.86
   },
   {
     "category": "Bows",
@@ -669,7 +669,7 @@
     "dividing_die": 10,
     "real_min": 1.5,
     "max_dam": 27,
-    "av_dam": 14.25
+    "av_dam": 6.15
   },
   {
     "category": "Bows",
@@ -693,7 +693,7 @@
     "dividing_die": 8,
     "real_min": 1.88,
     "max_dam": 29,
-    "av_dam": 15.44
+    "av_dam": 7.47
   },
   {
     "category": "Bows",
@@ -717,7 +717,7 @@
     "dividing_die": 8,
     "real_min": 2.25,
     "max_dam": 32,
-    "av_dam": 17.13
+    "av_dam": 8.15
   },
   {
     "category": "Bows",
@@ -741,7 +741,7 @@
     "dividing_die": 8,
     "real_min": 2.38,
     "max_dam": 34,
-    "av_dam": 18.19
+    "av_dam": 9
   },
   {
     "category": "Bows",
@@ -765,7 +765,7 @@
     "dividing_die": 6,
     "real_min": 3.33,
     "max_dam": 38,
-    "av_dam": 20.67
+    "av_dam": 11.84
   },
   {
     "category": "Curved Swords",
@@ -789,7 +789,7 @@
     "dividing_die": 8,
     "real_min": 1.5,
     "max_dam": 19,
-    "av_dam": 10.25
+    "av_dam": 5.27
   },
   {
     "category": "Curved Swords",
@@ -813,7 +813,7 @@
     "dividing_die": 8,
     "real_min": 1.5,
     "max_dam": 19,
-    "av_dam": 10.25
+    "av_dam": 5.27
   },
   {
     "category": "Curved Swords",
@@ -837,7 +837,7 @@
     "dividing_die": 6,
     "real_min": 2.17,
     "max_dam": 22,
-    "av_dam": 12.08
+    "av_dam": 6.74
   },
   {
     "category": "Curved Swords",
@@ -861,7 +861,7 @@
     "dividing_die": 6,
     "real_min": 1.85,
     "max_dam": 25,
-    "av_dam": 13.42
+    "av_dam": 7.35
   },
   {
     "category": "Curved Swords",
@@ -885,7 +885,7 @@
     "dividing_die": 6,
     "real_min": 2.17,
     "max_dam": 25,
-    "av_dam": 13.58
+    "av_dam": 7.76
   },
   {
     "category": "Curved Swords",
@@ -909,7 +909,7 @@
     "dividing_die": 6,
     "real_min": 2.17,
     "max_dam": 26,
-    "av_dam": 14.08
+    "av_dam": 7.96
   },
   {
     "category": "Curved Swords",
@@ -933,7 +933,7 @@
     "dividing_die": 6,
     "real_min": 3,
     "max_dam": 30,
-    "av_dam": 16.5
+    "av_dam": 9.8
   },
   {
     "category": "Curved Swords",
@@ -957,7 +957,7 @@
     "dividing_die": 6,
     "real_min": 2.67,
     "max_dam": 32,
-    "av_dam": 17.33
+    "av_dam": 9.8
   },
   {
     "category": "Curved Swords",
@@ -981,7 +981,7 @@
     "dividing_die": 5,
     "real_min": 4.2,
     "max_dam": 35,
-    "av_dam": 19.6
+    "av_dam": 12.79
   },
   {
     "category": "Daggers",
@@ -1005,7 +1005,7 @@
     "dividing_die": 10,
     "real_min": 0.3,
     "max_dam": 13,
-    "av_dam": 6.65
+    "av_dam": 2.34
   },
   {
     "category": "Daggers",
@@ -1029,7 +1029,7 @@
     "dividing_die": 10,
     "real_min": 0.4,
     "max_dam": 14,
-    "av_dam": 7.2
+    "av_dam": 2.64
   },
   {
     "category": "Daggers",
@@ -1053,7 +1053,7 @@
     "dividing_die": 10,
     "real_min": 1.1,
     "max_dam": 17,
-    "av_dam": 9.05
+    "av_dam": 4.1
   },
   {
     "category": "Daggers",
@@ -1077,7 +1077,7 @@
     "dividing_die": 10,
     "real_min": 1.1,
     "max_dam": 17,
-    "av_dam": 9.05
+    "av_dam": 4.1
   },
   {
     "category": "Martial",
@@ -1101,7 +1101,7 @@
     "dividing_die": 8,
     "real_min": 1.25,
     "max_dam": 17,
-    "av_dam": 9.13
+    "av_dam": 4.59
   },
   {
     "category": "Martial",
@@ -1125,7 +1125,7 @@
     "dividing_die": 8,
     "real_min": 1.38,
     "max_dam": 17,
-    "av_dam": 3.11
+    "av_dam": 4.76
   },
   {
     "category": "Daggers",
@@ -1149,7 +1149,7 @@
     "dividing_die": 8,
     "real_min": 1.25,
     "max_dam": 17,
-    "av_dam": 9.13
+    "av_dam": 4.59
   },
   {
     "category": "Daggers",
@@ -1173,7 +1173,7 @@
     "dividing_die": 8,
     "real_min": 1.5,
     "max_dam": 17,
-    "av_dam": 9.13
+    "av_dam": 4.76
   },
   {
     "category": "Daggers",
@@ -1197,7 +1197,7 @@
     "dividing_die": 10,
     "real_min": 1.1,
     "max_dam": 18,
-    "av_dam": 9.55
+    "av_dam": 4.25
   },
   {
     "category": "Daggers",
@@ -1221,7 +1221,7 @@
     "dividing_die": 8,
     "real_min": 1.38,
     "max_dam": 18,
-    "av_dam": 9.69
+    "av_dam": 4.93
   },
   {
     "category": "Martial",
@@ -1245,7 +1245,7 @@
     "dividing_die": 8,
     "real_min": 1.5,
     "max_dam": 18,
-    "av_dam": 9.75
+    "av_dam": 5.1
   },
   {
     "category": "Martial",
@@ -1269,7 +1269,7 @@
     "dividing_die": 8,
     "real_min": 1.38,
     "max_dam": 19,
-    "av_dam": 10.19
+    "av_dam": 5.1
   },
   {
     "category": "Martial",
@@ -1293,7 +1293,7 @@
     "dividing_die": 8,
     "real_min": 0.4,
     "max_dam": 16,
-    "av_dam": 2,
+    "av_dam": 3.57,
     "notes": "Often hidden as a shawl. A successful throw can require a Reflex roll at -5, or the target is slowed by 2-12 segments. Protection is 4 with Basic Martial artist."
   },
   {
@@ -1318,7 +1318,7 @@
     "dividing_die": 8,
     "real_min": 1.63,
     "max_dam": 22,
-    "av_dam": 11.81
+    "av_dam": 5.95
   },
   {
     "category": "Dress Swords",
@@ -1342,7 +1342,7 @@
     "dividing_die": 8,
     "real_min": 1.25,
     "max_dam": 16,
-    "av_dam": 8.63
+    "av_dam": 4.42
   },
   {
     "category": "Dress Swords",
@@ -1366,7 +1366,7 @@
     "dividing_die": 8,
     "real_min": 0.75,
     "max_dam": 17,
-    "av_dam": 8.88
+    "av_dam": 3.91
   },
   {
     "category": "Dress Swords",
@@ -1390,7 +1390,7 @@
     "dividing_die": 8,
     "real_min": 1.5,
     "max_dam": 21,
-    "av_dam": 11.25
+    "av_dam": 5.61
   },
   {
     "category": "Dress Swords",
@@ -1414,7 +1414,7 @@
     "dividing_die": 6,
     "real_min": 2.17,
     "max_dam": 26,
-    "av_dam": 14.08
+    "av_dam": 7.96
   },
   {
     "category": "Pole Arms",
@@ -1438,7 +1438,7 @@
     "dividing_die": 8,
     "real_min": 1.38,
     "max_dam": 18,
-    "av_dam": 9.69
+    "av_dam": 4.93
   },
   {
     "category": "Pole Arms",
@@ -1462,7 +1462,7 @@
     "dividing_die": 6,
     "real_min": 2.17,
     "max_dam": 22,
-    "av_dam": 12.08
+    "av_dam": 7.15
   },
   {
     "category": "Pole Arms",
@@ -1486,7 +1486,7 @@
     "dividing_die": 6,
     "real_min": 2.67,
     "max_dam": 25,
-    "av_dam": 13.83
+    "av_dam": 8.37
   },
   {
     "category": "Pole Arms",
@@ -1510,7 +1510,7 @@
     "dividing_die": 5,
     "real_min": 3.6,
     "max_dam": 29,
-    "av_dam": 16.3
+    "av_dam": 10.73
   },
   {
     "category": "Pole Arms",
@@ -1534,7 +1534,7 @@
     "dividing_die": 5,
     "real_min": 3.6,
     "max_dam": 29,
-    "av_dam": 16.3
+    "av_dam": 10.73
   },
   {
     "category": "Pole Arms",
@@ -1558,7 +1558,7 @@
     "dividing_die": 5,
     "real_min": 3.8,
     "max_dam": 29,
-    "av_dam": 9.6
+    "av_dam": 10.96
   },
   {
     "category": "Pole Arms",
@@ -1582,7 +1582,7 @@
     "dividing_die": 5,
     "real_min": 3.8,
     "max_dam": 30,
-    "av_dam": 16.9
+    "av_dam": 11.19
   },
   {
     "category": "Pole Arms",
@@ -1606,7 +1606,7 @@
     "dividing_die": 5,
     "real_min": 3.9,
     "max_dam": 31,
-    "av_dam": 17
+    "av_dam": 11.87
   },
   {
     "category": "Pole Arms",
@@ -1630,7 +1630,7 @@
     "dividing_die": 5,
     "real_min": 4.2,
     "max_dam": 33,
-    "av_dam": 18.6
+    "av_dam": 12.33
   },
   {
     "category": "Pole Arms",
@@ -1654,7 +1654,7 @@
     "dividing_die": 4,
     "real_min": 6.25,
     "max_dam": 40,
-    "av_dam": 23.13
+    "av_dam": 16.93
   },
   {
     "category": "Pole Arms",
@@ -1678,7 +1678,7 @@
     "dividing_die": 5,
     "real_min": 3.8,
     "max_dam": 30,
-    "av_dam": 9.7
+    "av_dam": 10.5
   },
   {
     "category": "Spears",
@@ -1702,7 +1702,7 @@
     "dividing_die": 8,
     "real_min": 1.38,
     "max_dam": 18,
-    "av_dam": 9.69
+    "av_dam": 4.93
   },
   {
     "category": "Spears",
@@ -1726,7 +1726,7 @@
     "dividing_die": 8,
     "real_min": 1.5,
     "max_dam": 17,
-    "av_dam": 9.25
+    "av_dam": 4.93
   },
   {
     "category": "Spears",
@@ -1750,7 +1750,7 @@
     "dividing_die": 8,
     "real_min": 1.63,
     "max_dam": 18,
-    "av_dam": 9.81
+    "av_dam": 5.27
   },
   {
     "category": "Spears",
@@ -1774,7 +1774,7 @@
     "dividing_die": 8,
     "real_min": 1.38,
     "max_dam": 21,
-    "av_dam": 11.19
+    "av_dam": 5.44
   },
   {
     "category": "Spears",
@@ -1798,7 +1798,7 @@
     "dividing_die": 6,
     "real_min": 2,
     "max_dam": 19,
-    "av_dam": 10.5
+    "av_dam": 6.33
   },
   {
     "category": "Spears",
@@ -1822,7 +1822,7 @@
     "dividing_die": 6,
     "real_min": 2.17,
     "max_dam": 20,
-    "av_dam": 11.08
+    "av_dam": 6.74
   },
   {
     "category": "Spears",
@@ -1846,7 +1846,7 @@
     "dividing_die": 6,
     "real_min": 2.17,
     "max_dam": 22,
-    "av_dam": 12.08
+    "av_dam": 7.15
   },
   {
     "category": "Spears",
@@ -1870,7 +1870,7 @@
     "dividing_die": 6,
     "real_min": 2.33,
     "max_dam": 21,
-    "av_dam": 11.67
+    "av_dam": 7.15
   },
   {
     "category": "Spears",
@@ -1894,7 +1894,7 @@
     "dividing_die": 6,
     "real_min": 2.83,
     "max_dam": 28,
-    "av_dam": 15.42
+    "av_dam": 9.19
   },
   {
     "category": "Spears",
@@ -1918,7 +1918,7 @@
     "dividing_die": 6,
     "real_min": 3,
     "max_dam": 29,
-    "av_dam": 16
+    "av_dam": 9.6
   },
   {
     "category": "Spears",
@@ -1942,7 +1942,7 @@
     "dividing_die": 5,
     "real_min": 3.6,
     "max_dam": 29,
-    "av_dam": 16.3
+    "av_dam": 10.73
   },
   {
     "category": "Spears",
@@ -1966,7 +1966,7 @@
     "dividing_die": 5,
     "real_min": 4.4,
     "max_dam": 43,
-    "av_dam": 23.7
+    "av_dam": 14.84
   },
   {
     "category": "Spears",
@@ -1990,7 +1990,7 @@
     "dividing_die": 6,
     "real_min": 2,
     "max_dam": 20,
-    "av_dam": null
+    "av_dam": 6.74
   },
   {
     "category": "Straight Swords",
@@ -2014,7 +2014,7 @@
     "dividing_die": 8,
     "real_min": 1.63,
     "max_dam": 22,
-    "av_dam": 11.81
+    "av_dam": 5.95
   },
   {
     "category": "Straight Swords",
@@ -2038,7 +2038,7 @@
     "dividing_die": 6,
     "real_min": 2,
     "max_dam": 22,
-    "av_dam": 12
+    "av_dam": 6.94
   },
   {
     "category": "Straight Swords",
@@ -2062,7 +2062,7 @@
     "dividing_die": 8,
     "real_min": 2,
     "max_dam": 26,
-    "av_dam": 14
+    "av_dam": 7.13
   },
   {
     "category": "Straight Swords",
@@ -2086,7 +2086,7 @@
     "dividing_die": 6,
     "real_min": 2.83,
     "max_dam": 26,
-    "av_dam": 14.42
+    "av_dam": 8.78
   },
   {
     "category": "Straight Swords",
@@ -2110,7 +2110,7 @@
     "dividing_die": 6,
     "real_min": 3,
     "max_dam": 30,
-    "av_dam": 16.5
+    "av_dam": 9.8
   },
   {
     "category": "Straight Swords",
@@ -2134,7 +2134,7 @@
     "dividing_die": 5,
     "real_min": 3,
     "max_dam": 31,
-    "av_dam": 17
+    "av_dam": 10.5
   },
   {
     "category": "Straight Swords",
@@ -2158,7 +2158,7 @@
     "dividing_die": 5,
     "real_min": 3.8,
     "max_dam": 33,
-    "av_dam": 18.4
+    "av_dam": 11.87
   },
   {
     "category": "Straight Swords",
@@ -2182,7 +2182,7 @@
     "dividing_die": 4,
     "real_min": 4.5,
     "max_dam": 33,
-    "av_dam": 18.75
+    "av_dam": 13.28
   },
   {
     "category": "Thrown",
@@ -2206,7 +2206,7 @@
     "dividing_die": 10,
     "real_min": 0.4,
     "max_dam": 12,
-    "av_dam": 6.2
+    "av_dam": 2.34
   },
   {
     "category": "Thrown",
@@ -2230,7 +2230,7 @@
     "dividing_die": 8,
     "real_min": 0.63,
     "max_dam": 13,
-    "av_dam": 6.81
+    "av_dam": 3.06
   },
   {
     "category": "Thrown",
@@ -2254,7 +2254,7 @@
     "dividing_die": 8,
     "real_min": 1.5,
     "max_dam": 22,
-    "av_dam": 11.75
+    "av_dam": 5.78
   },
   {
     "category": "Thrown",
@@ -2302,7 +2302,7 @@
     "dividing_die": 8,
     "real_min": 0.4,
     "max_dam": 16,
-    "av_dam": 2,
+    "av_dam": 3.57,
     "notes": "Often hidden as a shawl. A successful throw can require a Reflex roll at -5, or the target is slowed by 2-12 segments. Also a martial weapon (see the martial version)."
   },
   {
@@ -2327,7 +2327,7 @@
     "dividing_die": 8,
     "real_min": 1.38,
     "max_dam": 27,
-    "av_dam": 14.19
+    "av_dam": 6.12
   },
   {
     "category": "Crossbow",
@@ -2351,7 +2351,7 @@
     "dividing_die": 6,
     "real_min": 3.33,
     "max_dam": 38,
-    "av_dam": 20.67
+    "av_dam": 11.84
   },
   {
     "category": "Crossbow",
@@ -2375,7 +2375,7 @@
     "dividing_die": 6,
     "real_min": 4.33,
     "max_dam": 43,
-    "av_dam": 23.67
+    "av_dam": 14.09
   },
   {
     "category": "Daggers",
@@ -2399,7 +2399,7 @@
     "dividing_die": 8,
     "real_min": 1.25,
     "max_dam": 17,
-    "av_dam": 9.13
+    "av_dam": 4.59
   },
   {
     "category": "Daggers",
@@ -2423,7 +2423,7 @@
     "dividing_die": 8,
     "real_min": 1.38,
     "max_dam": 17,
-    "av_dam": 3.11
+    "av_dam": 4.76
   },
   {
     "category": "Daggers",
@@ -2447,7 +2447,7 @@
     "dividing_die": 8,
     "real_min": 1.5,
     "max_dam": 18,
-    "av_dam": 9.75
+    "av_dam": 5.1
   },
   {
     "category": "Daggers",
@@ -2471,7 +2471,7 @@
     "dividing_die": 8,
     "real_min": 1.38,
     "max_dam": 19,
-    "av_dam": 10.19
+    "av_dam": 5.1
   },
   {
     "category": "Blunt",
@@ -2495,7 +2495,7 @@
     "dividing_die": 5,
     "real_min": 4,
     "max_dam": 35,
-    "av_dam": 19.5
+    "av_dam": 12.56
   },
   {
     "category": "Blunt",
@@ -2519,6 +2519,6 @@
     "dividing_die": 8,
     "real_min": 1.38,
     "max_dam": 18,
-    "av_dam": 9.69
+    "av_dam": 4.93
   }
 ]

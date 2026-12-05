@@ -44,6 +44,11 @@ commit.
   category ("Bows", "Crossbow") or a weapon's name ("Sling"), or a list of
   them; `ammoFitsWeapon` in `js/data.js` reads it. A wiki sync
   must keep this split. See "Ammunition" in `KnownIssues.md`.
+- **Weapon and ammunition `av_dam` includes the dividing die.** It is the
+  expected damage: the average of the damage dice (with the flat bonus) times
+  the average of 1/N over the dividing die (H(N)/N), rounded to 2 places, as
+  `computeAttackAvgDamage` does for foes. The wiki tables list a min/max
+  midpoint instead; a wiki sync must not copy that, but recompute it.
 - **The Quarterstaff is under Pole Arms, Spears and Blunt only.** The wiki
   also lists it under Straight Swords and Thrown, and has no Blunt row; the
   game group wants Pole, Spear and Blunt, so `data/weapons.json` drops the
