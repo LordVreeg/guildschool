@@ -2933,6 +2933,43 @@ false
     "notes": "Often found in packs of 5-8, particularly on the plains and hill country north of Igbar. Not sapient, not level/Cleric/thief capable. Poison: Fort CC-10%, (2d6+1)/d6 damage if made, (3d6+11)/d6 if missed. Web: Reflex CC-10% to avoid entangle. Darksight 30' (vibration/heat sense). Wall/ceiling climb 90%."
   },
   {
+    "name": "Intellect Devourer",
+    "hp_formula": "40+5d10",
+    "avg_hp": 67.5,
+    "armor_name": "",
+    "shield_name": "",
+    "avoidance": 35,
+    "protection": 85,
+    "bmod": 1.2,
+    "avg_damage": 0,
+    "multi": 18,
+    "cc_fortitude": 80,
+    "cc_reflex": 55,
+    "cc_will": 85,
+    "cc_surprise": 65,
+    "cc_social": 5,
+    "attacks": [
+      {
+        "name": "Claws",
+        "weaponName": "",
+        "toHit": "",
+        "damageDice": "((2d8+16)/d6)+7",
+        "speed": "SPD 5"
+      }
+    ],
+    "bonus_abilities": [
+      "Darksight 25'+",
+      "Light spell use"
+    ],
+    "special_abilities": [
+      "15%+ magic resist"
+    ],
+    "exceptional_abilities": [],
+    "level_capable": false,
+    "possible_classes": [],
+    "notes": "A native of the Sixth House that serves the Mind Flayers as their guard dog: the wall a party must break through to reach the casters. A low, heavy quadruped the size of a large bear, hairless grey-pink hide thick as boiled leather, a ridge of folded brain-like tissue under a half-translucent membrane along its spine that pulses when it uses its powers, a broad armored eyeless wedge of a skull with a wide lipless jaw and brow pits that sense minds, heavy hooked foreclaws and hound-like rear legs. Almost silent; those near it feel they are being sniffed from the inside. Fiercely loyal, kept in pairs or packs at enclave thresholds, directed by thought, and almost never found without Flayers. INT 7-10. Take That, You Fiend! 3/day (innate, level 8): 46' range, Will CC-16% negates, (d6+6)/d4+8 mental damage to HP, Init 2. Mental Static (innate, at will, level 8): as the Mind Flayer's but 40' range. MR 30% (70% vs Mentalist); second roll vs area effects. Subject to banishment to the Sixth House. Darksight 60'+. Frequency Rare (10%)."
+  },
+  {
     "name": "Kobold",
     "hp_formula": "d4 + d3/plev",
     "avg_hp": 2.5,
@@ -3209,6 +3246,43 @@ false
 ,
     "notes": 
 "Type-Entropic Outsider. The lowest of Demonkind: the wretched, mindless stuff of lost souls given small, pallid, clawed bodies, 3' tall, by the Eighth House. Swarm in 5-20 and do whatever the nearest greater entropic wants. INT 1. Vapor: when slain a Manes bursts into a stinking cloud 10' across (Fort CC or -10% to hit for 2d4 segments). Regenerates 1 HP each 10 segments. Immune to poison. Requires silver or magic to bypass protection."
+  },
+  {
+    "name": "Mind Flayer",
+    "hp_formula": "25+3d10",
+    "avg_hp": 41.5,
+    "armor_name": "",
+    "shield_name": "",
+    "avoidance": 40,
+    "protection": 50,
+    "bmod": 0.9,
+    "avg_damage": 0,
+    "multi": 8,
+    "cc_fortitude": 45,
+    "cc_reflex": 45,
+    "cc_will": 95,
+    "cc_surprise": 75,
+    "cc_social": 25,
+    "attacks": [
+      {
+        "name": "Tentacles",
+        "weaponName": "",
+        "toHit": "",
+        "damageDice": "((2d6+6)/d6)+1, a hit grips the target (Reflex CC-10% to slip free)",
+        "speed": "SPD 6"
+      }
+    ],
+    "bonus_abilities": [
+      "Darksight 25'+"
+    ],
+    "special_abilities": [],
+    "exceptional_abilities": [
+      "50%+ magic resist",
+      "60+ SP spells"
+    ],
+    "level_capable": false,
+    "possible_classes": [],
+    "notes": "A native of the Sixth House (the Collective Mind the Vicorians called the Uwis), physically frail and inhumanly brilliant, a true caster with mentalism running stronger than Spirit. Every one was summoned to the Waking Dream or descends from those who were; they keep a few small enclaves deep in the earth, guarded by Intellect Devourers and vassal races. No more than about a thousand exist in the Waking Dream (a couple of thousand more on the Sixth House); they live 200-300 cycles, mostly INT 18-21, entirely amoral, and consort with Daemons while despising the Devilkin (though they work well with them intellectually). Angry, arrogant logic over a predator's instinct; they bargain coldly and walk away when a deal stops serving their clan. Seven Queens each rule a clan; one clan is more neutral and rarely seen, the other six are xenophobic and paranoid and are the ones usually summoned. In an underworld city next to Under-earth in the western Grey March, the Bolgan and Fomorian giants are vassals to two clans. Some worship Darkling, Ogleic, DemonGorgon or Glasya; they are tremendous makers of magic items. Casting: assumed Mentalist 14+d4, Spirit 11+d4, Artificer 8+d4, Chaos 5+d4. MR 50% (90% vs Mentalist); anyone casting directly at one loses its MR from their spell success, and vs area effects it gets a second roll at its MR. Innate (at will, no SP, level 14): Mental Static (constant, 80'; pulses at its first initiative then every 12 segments; everyone in range makes a Will CC-5%, a failure can't cast and is -2 init and avoid until the next pulse, and loses a spell in progress; counter Law); See Invisible (+28%, 24'); Immunity to Cantrips (68% MR vs spells under 7 total SP added to its own: 118% vs non-Mentalist cantrips, 158% vs Mentalist; a failed cantrip rebounds on its caster); The Ignored (78' diameter, 20 hours: a searcher failing a Will roll is -15% to find the area, random discovery 5% less likely; enclaves are woven with overlapping zones). Subject to banishment to the Sixth House (which sends it home rather than killing it). Darksight 60'+. Flayer Queen: one of only seven; casts as the Mind Flayer with every level +4, MR 60% (95% vs Mentalist), Mental Static to 120'. Frequency Very Rare (5%)."
   },
   {
     "name": "Minotaur",

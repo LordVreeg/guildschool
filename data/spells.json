@@ -16645,5 +16645,112 @@
     "range": "20'",
     "duration": "10 min/plev",
     "spellSuccess": "2"
+  },
+  {
+    "name": "Carried Scent",
+    "school": "Air",
+    "cost": 7,
+    "costs": {
+      "Spirit": 3,
+      "Air": 3,
+      "Mentalist": 1
+    },
+    "majorSphere": "Air",
+    "initiative": "3",
+    "range": "15'+2' plev",
+    "duration": "10 sec plev",
+    "spellSuccess": "15"
+  },
+  {
+    "name": "Carried Air",
+    "school": "Air",
+    "cost": 16,
+    "costs": {
+      "Spirit": 10,
+      "Air": 5,
+      "Mentalist": 1
+    },
+    "majorSphere": "Air",
+    "initiative": "3",
+    "range": "15'+2' plev",
+    "duration": "3 min plev",
+    "spellSuccess": "6"
+  },
+  {
+    "name": "Improved Carried Air",
+    "school": "Air",
+    "cost": 34,
+    "costs": {
+      "Spirit": 22,
+      "Air": 11,
+      "Mentalist": 1
+    },
+    "majorSphere": "Air",
+    "initiative": "6",
+    "range": "15'+3' plev",
+    "duration": "15 min plev",
+    "spellSuccess": "1"
+  },
+  {
+    "name": "Greater Carried Air",
+    "school": "Air",
+    "cost": 47,
+    "costs": {
+      "Spirit": 29,
+      "Air": 16,
+      "Mentalist": 2
+    },
+    "majorSphere": "Air",
+    "initiative": "6",
+    "range": "15'+3' plev",
+    "duration": "1 hr plev",
+    "spellSuccess": "-2"
+  },
+  {
+    "name": "Germain Vicis Horrible Increase or Decrease of Storm",
+    "school": "Air",
+    "cost": 143,
+    "costs": {
+      "Spirit": 66,
+      "Water": 10,
+      "Air": 50,
+      "Chaos": 14,
+      "Mentalist": 3
+    },
+    "majorSphere": "Air",
+    "initiative": "29",
+    "range": "1 mile/plev",
+    "duration": "25 min/plev",
+    "spellSuccess": "-26"
+  },
+  {
+    "name": "Mental Barrage of Fiends",
+    "school": "Mentalist",
+    "cost": 59,
+    "costs": {
+      "Spirit": 30,
+      "Death": 2,
+      "Mentalist": 17
+    },
+    "majorSphere": "Mentalist",
+    "initiative": "2",
+    "range": "30'+2' plev",
+    "duration": "inst",
+    "spellSuccess": "-12"
+  },
+  {
+    "name": "Mass Mental Barrage of Fiends",
+    "school": "Mentalist",
+    "cost": 75,
+    "costs": {
+      "Spirit": 41,
+      "Death": 2,
+      "Mentalist": 32
+    },
+    "majorSphere": "Mentalist",
+    "initiative": "3",
+    "range": "30'+2' plev",
+    "duration": "inst",
+    "spellSuccess": "-19"
   }
 ]

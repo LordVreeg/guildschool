@@ -420,6 +420,13 @@
     "notes": "15% alc Tarpon and Black Vneer blend out of Walker's Glory in Igbar since 879 RON"
   },
   {
+    "class": "Beverage, Wine",
+    "name": "Brassco Furtive",
+    "weight": 46,
+    "worth": 18,
+    "notes": "13% alc Vneersberry and Black Vneer, tannic and tart, with ending coffee notes. Made in Hobyt Inn since 588RON"
+  },
+  {
     "class": "Clothing",
     "name": "Shoddy rags",
     "weight": 4,
@@ -862,6 +869,13 @@
   },
   {
     "class": "Household Supplies",
+    "name": "Cast Iron pan, small",
+    "weight": 60,
+    "worth": 6,
+    "notes": "Black, durable"
+  },
+  {
+    "class": "Household Supplies",
     "name": "knife, small eating",
     "weight": 12,
     "worth": 8,
@@ -985,6 +999,13 @@
     "weight": 80,
     "worth": 45,
     "notes": "12 strings, portable"
+  },
+  {
+    "class": "Musical Instrument",
+    "name": "Lyre, Quality",
+    "weight": 40,
+    "worth": 50,
+    "notes": "5 string, assumes wooden and good quality"
   },
   {
     "class": "Musical Instrument",
@@ -2350,6 +2371,13 @@
     "weight": 0,
     "worth": 10,
     "notes": ""
+  },
+  {
+    "class": "Service",
+    "name": "Massage Trained",
+    "weight": 0,
+    "worth": 14,
+    "notes": "1 hour"
   },
   {
     "class": "Service",
