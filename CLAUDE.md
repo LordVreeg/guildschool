@@ -48,7 +48,9 @@ commit.
   expected damage: the average of the damage dice (with the flat bonus) times
   the average of 1/N over the dividing die (H(N)/N), rounded to 2 places, as
   `computeAttackAvgDamage` does for foes. The wiki tables list a min/max
-  midpoint instead; a wiki sync must not copy that, but recompute it.
+  midpoint instead; a wiki sync must not copy that, but recompute it. Likewise
+  `real_min` is the lowest dice total over the dividing die (2 places, halves
+  up) and `max_dam` the highest dice total.
 - **The Quarterstaff is under Pole Arms, Spears and Blunt only.** The wiki
   also lists it under Straight Swords and Thrown, and has no Blunt row; the
   game group wants Pole, Spear and Blunt, so `data/weapons.json` drops the

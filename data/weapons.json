@@ -331,7 +331,7 @@
     "cdmod": 0.95,
     "damage_dice": "1d10+19",
     "dividing_die": 5,
-    "real_min": 3.9,
+    "real_min": 4,
     "max_dam": 29,
     "av_dam": 11.19
   },
@@ -427,7 +427,7 @@
     "cdmod": 0.55,
     "damage_dice": "2d4+11",
     "dividing_die": 6,
-    "real_min": 2.16,
+    "real_min": 2.17,
     "max_dam": 19,
     "av_dam": 6.53
   },
@@ -475,8 +475,8 @@
     "cdmod": 0.65,
     "damage_dice": "2d8+14",
     "dividing_die": 5,
-    "real_min": 3,
-    "max_dam": 29,
+    "real_min": 3.2,
+    "max_dam": 30,
     "av_dam": 10.5
   },
   {
@@ -547,7 +547,7 @@
     "cdmod": 0.95,
     "damage_dice": "3d8+13",
     "dividing_die": 5,
-    "real_min": 5,
+    "real_min": 3.2,
     "max_dam": 37,
     "av_dam": 12.1
   },
@@ -715,7 +715,7 @@
     "cdmod": 1.75,
     "damage_dice": "1d8+1d10+14",
     "dividing_die": 8,
-    "real_min": 2.25,
+    "real_min": 2,
     "max_dam": 32,
     "av_dam": 8.15
   },
@@ -835,7 +835,7 @@
     "cdmod": 0.86,
     "damage_dice": "1d12+10",
     "dividing_die": 6,
-    "real_min": 2.17,
+    "real_min": 1.83,
     "max_dam": 22,
     "av_dam": 6.74
   },
@@ -859,7 +859,7 @@
     "cdmod": 0.95,
     "damage_dice": "2d8+9",
     "dividing_die": 6,
-    "real_min": 1.85,
+    "real_min": 1.83,
     "max_dam": 25,
     "av_dam": 7.35
   },
@@ -1171,7 +1171,7 @@
     "cdmod": 0.5,
     "damage_dice": "2d4+9",
     "dividing_die": 8,
-    "real_min": 1.5,
+    "real_min": 1.38,
     "max_dam": 17,
     "av_dam": 4.76
   },
@@ -1291,7 +1291,7 @@
     "cdmod": 1.15,
     "damage_dice": "1d12+4",
     "dividing_die": 8,
-    "real_min": 0.4,
+    "real_min": 0.63,
     "max_dam": 16,
     "av_dam": 3.57,
     "notes": "Often hidden as a shawl. A successful throw can require a Reflex roll at -5, or the target is slowed by 2-12 segments. Protection is 4 with Basic Martial artist."
@@ -1604,7 +1604,7 @@
     "cdmod": 0.75,
     "damage_dice": "2d6+19",
     "dividing_die": 5,
-    "real_min": 3.9,
+    "real_min": 4.2,
     "max_dam": 31,
     "av_dam": 11.87
   },
@@ -1676,7 +1676,7 @@
     "cdmod": 0.85,
     "damage_dice": "2d8+14",
     "dividing_die": 5,
-    "real_min": 3.8,
+    "real_min": 3.2,
     "max_dam": 30,
     "av_dam": 10.5
   },
@@ -1988,7 +1988,7 @@
     "cdmod": 1.15,
     "damage_dice": "1d8+12",
     "dividing_die": 6,
-    "real_min": 2,
+    "real_min": 2.17,
     "max_dam": 20,
     "av_dam": 6.74
   },
@@ -2300,7 +2300,7 @@
     "cdmod": 1.15,
     "damage_dice": "1d12+4",
     "dividing_die": 8,
-    "real_min": 0.4,
+    "real_min": 0.63,
     "max_dam": 16,
     "av_dam": 3.57,
     "notes": "Often hidden as a shawl. A successful throw can require a Reflex roll at -5, or the target is slowed by 2-12 segments. Also a martial weapon (see the martial version)."
@@ -2326,7 +2326,7 @@
     "damage_dice": "2d8+9",
     "dividing_die": 8,
     "real_min": 1.38,
-    "max_dam": 27,
+    "max_dam": 25,
     "av_dam": 6.12
   },
   {

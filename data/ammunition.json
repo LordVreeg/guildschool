@@ -85,7 +85,7 @@
     "range_mod": 0,
     "damage_dice": "2d4+9",
     "dividing_die": 10,
-    "real_min": 1.7,
+    "real_min": 1.1,
     "max_dam": 17,
     "av_dam": 4.1,
     "compatible_with": "Sling",
