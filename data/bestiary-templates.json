@@ -71,6 +71,38 @@
     "notes": "Type-Beast. Encountered singly or with a herd in season, 8-9' at the shoulder, 2400-3000 lbs, antler rack spread 10-12' and weighing as much as a man. Shy as the hinds outside the rut; the most dangerous animal in the province inside it. INT 2-3. Move 38'. Charge: with 30' of open ground the Antler attack becomes ((3d8+12)/d4)+2 and the target must make a Reflex check or be knocked down and lose the following action. Rut: in season the stag doesn't flee, attacks anything entering his ground (including far larger things), gains +10% to hit, and pursues -- every Argussian hunting death on record happened in the season. Rack: antler spread is treated as reach 12', and a stag turning his head sweeps anyone standing beside him; where a Multi roll grants three or more attacks, they may be divided across everything within the rack. Keen Scent: can't be surprised by anything approaching from upwind within 120'. A rack is worth more than the meat; a matched pair is a gift fit for a lord."
   },
   {
+    "name": "Axe Beak",
+    "hp_formula": "3+1d8",
+    "avg_hp": 7.5,
+    "armor_name": "",
+    "shield_name": "",
+    "avoidance": 40,
+    "protection": 15,
+    "bmod": 1,
+    "avg_damage": 0,
+    "multi": 3,
+    "cc_fortitude": 50,
+    "cc_reflex": 40,
+    "cc_will": 30,
+    "cc_surprise": 20,
+    "cc_social": 0,
+    "attacks": [
+      {
+        "name": "Bite",
+        "weaponName": "",
+        "toHit": "",
+        "damageDice": "((2d8+5)/d6)+2",
+        "speed": "SPD 6"
+      }
+    ],
+    "bonus_abilities": [],
+    "special_abilities": [],
+    "exceptional_abilities": [],
+    "level_capable": false,
+    "possible_classes": [],
+    "notes": "Type-Animal. Angry and dangerous fresh meat: large red flightless birds, 6' tall and 170-250 lbs, with very sharp beaks and an attitude. They inhabit much of the Cradlelands, normally in groups of 4-40, and are also kept in large penned areas as food -- incredibly protein dense, and they taste like turkey. The eggs are large too, generally 5-7\" long. Move 19\". Frequency Common."
+  },
+  {
     "name": 
 "Bandit"
 ,
@@ -2968,6 +3000,43 @@ false
     "level_capable": false,
     "possible_classes": [],
     "notes": "A native of the Sixth House that serves the Mind Flayers as their guard dog: the wall a party must break through to reach the casters. A low, heavy quadruped the size of a large bear, hairless grey-pink hide thick as boiled leather, a ridge of folded brain-like tissue under a half-translucent membrane along its spine that pulses when it uses its powers, a broad armored eyeless wedge of a skull with a wide lipless jaw and brow pits that sense minds, heavy hooked foreclaws and hound-like rear legs. Almost silent; those near it feel they are being sniffed from the inside. Fiercely loyal, kept in pairs or packs at enclave thresholds, directed by thought, and almost never found without Flayers. INT 7-10. Take That, You Fiend! 3/day (innate, level 8): 46' range, Will CC-16% negates, (d6+6)/d4+8 mental damage to HP, Init 2. Mental Static (innate, at will, level 8): as the Mind Flayer's but 40' range. MR 30% (70% vs Mentalist); second roll vs area effects. Subject to banishment to the Sixth House. Darksight 60'+. Frequency Rare (10%)."
+  },
+  {
+    "name": "Iron Cobra",
+    "hp_formula": "10+3d8",
+    "avg_hp": 23.5,
+    "armor_name": "",
+    "shield_name": "",
+    "avoidance": 37,
+    "protection": 55,
+    "bmod": 1,
+    "avg_damage": 0,
+    "multi": 9,
+    "cc_fortitude": 85,
+    "cc_reflex": 30,
+    "cc_will": 90,
+    "cc_surprise": 55,
+    "cc_social": 0,
+    "attacks": [
+      {
+        "name": "Bite",
+        "weaponName": "",
+        "toHit": "",
+        "damageDice": "((2d8+10)/d6)+5",
+        "speed": "SPD 5"
+      }
+    ],
+    "bonus_abilities": [
+      "Special or magic to hit",
+      "Wallclimb / swim / flight"
+    ],
+    "special_abilities": [
+      "Poison"
+    ],
+    "exceptional_abilities": [],
+    "level_capable": false,
+    "possible_classes": [],
+    "notes": "Type-Construct. Mechanical guardians of treasure and secrets, created by artifice and originally made in Argus: 10-12' long, made of steel, metal and maille, with a snake face. They can take up to 35 words of orders, which can be reset up to once a day. Non-intelligent, and it is hard to affect the mindless. Not quiet, but fast. Move 9\". Poison: the bite is poisoned, usually with type G (hadonmurk and spider venom): Fort CC-15, d8/d8 extra damage if made, 3d6/d6 if missed, humanoids only. As a coating, it is assumed to work three times before it is scraped off. Frequency Rare."
   },
   {
     "name": "Kobold",
