@@ -16752,5 +16752,52 @@
     "range": "30'+2' plev",
     "duration": "inst",
     "spellSuccess": "-19"
+  },
+  {
+    "name": "Powmrouse Flour",
+    "school": "Order",
+    "cost": 6,
+    "costs": {
+      "Spirit": 3,
+      "Law": 3
+    },
+    "majorSphere": "Order",
+    "initiative": "62",
+    "range": "flour bin",
+    "duration": "perm",
+    "spellSuccess": "20"
+  },
+  {
+    "name": "Improved Healing Essence",
+    "school": "Restorative",
+    "cost": 23,
+    "costs": {
+      "Spirit": 11,
+      "Life": 4,
+      "Restorative": 8
+    },
+    "majorSphere": "Restorative",
+    "initiative": "4",
+    "range": "2'",
+    "duration": "9 min/plev",
+    "spellSuccess": "10"
+  },
+  {
+    "name": "Travelers Track-Map Scry",
+    "school": "Order",
+    "cost": 41,
+    "costs": {
+      "Spirit": 14,
+      "Earth": 3,
+      "Life": 2,
+      "Law": 6,
+      "Mentalist": 8,
+      "Artificer": 8
+    },
+    "majorSphere": "Mentalist",
+    "initiative": "11",
+    "range": "20 ft per level centered on caster",
+    "duration": "inst",
+    "spellSuccess": "6"
   }
 ]
