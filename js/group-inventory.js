@@ -202,7 +202,7 @@ function drawGroupInventory() {
       ${gmPage ? '' : `<td><select class="group-item-select" title="Who may use it: the group still owns it" onchange="assignGroupItem('${r.id}', this.value)">${rosterOpts(r.assigned_char_id, '— nobody —')}</select></td>`}
       <td class="item-kind">${escapeHtml(it.notes || '')}</td>
       ${gmPage
-        ? `<td><button class="btn btn-gold item-spell-btn" title="Move it to one of your groups' inventories, starred" onclick="gmItemToGroup('${r.id}')">→ Group</button></td>`
+        ? `<td class="group-item-actions"><button class="btn btn-dim item-spell-btn" title="Make another of this item" onclick="copyGroupItem('${r.id}')">Copy</button><button class="btn btn-gold item-spell-btn" title="Move it to one of your groups' inventories, starred" onclick="gmItemToGroup('${r.id}')">→ Group</button></td>`
         : `<td class="group-item-actions">${r.starred ? `<button class="btn btn-gold item-spell-btn" onclick="acceptGroupItem('${r.id}')">Accept</button>` : ''}${itemStaysWithGroup(it) ? `<span class="note">Assign only${infoTip('A magical item that is not Omni Eyed stays with the group: it can be assigned to a party member, not given to one.')}</span>` : `<select class="group-item-select" title="Give it to a party member: it becomes theirs" onchange="moveGroupItem('${r.id}', this.value)">${rosterOpts('', 'Give to…')}</select>`}</td>`}
       ${edit}${del}</tr>`;
   };
@@ -259,7 +259,7 @@ function drawGroupInventory() {
     </div>
     <div class="panel-body">
       ${groupItemsError ? `<div class="warn">${escapeHtml(groupItemsError)}</div>` : ''}
-      ${gmPage ? '<div class="note">Only you see this list. → Group moves an item into one of your groups, starred until someone accepts it.</div>' : starred ? `<div class="note">★ ${starred} new item${starred === 1 ? '' : 's'} from the GM: Accept or open ${starred === 1 ? 'it' : 'them'}.</div>` : ''}
+      ${gmPage ? '<div class="note">Only you see this list. Copy makes another of an item; → Group moves an item into one of your groups, starred until someone accepts it.</div>' : starred ? `<div class="note">★ ${starred} new item${starred === 1 ? '' : 's'} from the GM: Accept or open ${starred === 1 ? 'it' : 'them'}.</div>` : ''}
       <table class="item-table inventory-table">
         <thead><tr>${head}</tr></thead>
         <tbody>${body || `<tr><td colspan="${cols}" class="note">${gmPage ? 'No items yet. Use Add Item below.' : 'No group treasure yet. Use Add Item below, or Give to Group in an item\'s ✎ on your Inventory.'}</td></tr>`}</tbody>
@@ -371,6 +371,24 @@ function openGroupItemModal(rowId, place) {
   itemPicks = itemPicksFromItem(itemDraft);
   for (const k of ['weaponClass', 'itemClass', 'magicItemClass']) if (itemPicks[k] === ITEM_PICK_CUSTOM) delete itemDraft[k];
   editingItemIdx = 'group';
+  renderAddItemModal();
+}
+// Copy in the GM Inventory: the Add Item popup, filled in from that item, for
+// another of it (many were made of a Nacdilis). Saving adds a new row; the
+// copy needs its own item number, and its uses start full.
+function copyGroupItem(rowId) {
+  const row = groupItemsCache.find(r => r.id === rowId);
+  if (!row) return;
+  openAddItemModal({ target: { groupId: row.place === 'gm' ? null : row.group_id, place: row.place, rowId: null } });
+  const d = JSON.parse(JSON.stringify(row.item || {}));
+  if (canSeeGmSecrets(d)) unveilItemMagic(d);
+  for (const k of ['itemNo', 'gmGroupId', 'groupContainer']) delete d[k];
+  if (d.gmMade) d.gmBy = currentUser.id; // the copy is yours: its item number and weight stay editable
+  for (const sp of d.spells || []) { delete sp.periodIndex; if (sp.usesMax !== undefined) sp.usesLeft = sp.usesMax; }
+  if (d.effectUsesLeft !== undefined) d.effectUsesLeft = parseInt(d.potionUses) || 1;
+  itemDraft = d;
+  itemPicks = itemPicksFromItem(d);
+  for (const k of ['weaponClass', 'itemClass', 'magicItemClass']) if (itemPicks[k] === ITEM_PICK_CUSTOM) delete itemDraft[k];
   renderAddItemModal();
 }
 // Whether the popup's new item is being made by a GM (in the GM Inventory,
