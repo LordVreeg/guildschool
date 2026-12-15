@@ -497,7 +497,27 @@ function setItemSpellDraft(i, field, value, rerender) {
 // exactly one spell (ignoring case) works too.
 const SPELL_SEARCH_SEP = ' — ';
 function spellSearchOptions() {
-  return SPELLS.map(sp => sp.name + SPELL_SEARCH_SEP + sp.school).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+  return sortSpellsForPicking(SPELLS).map(sp => ({ value: sp.name + SPELL_SEARCH_SEP + sp.school, label: spellPickLabel(sp) + SPELL_SEARCH_SEP + sp.school }));
+}
+// The order of every list a catalog spell is picked from: 'name' (A-Z) or
+// 'cost' (total spell points, lowest first, then A-Z). One choice for all of
+// them, saved in this browser. Each list shows spellSortToggleHtml above it.
+const SPELL_SORT_KEY = 'gs_spell_sort';
+let spellSort = 'name';
+try { if (localStorage.getItem(SPELL_SORT_KEY) === 'cost') spellSort = 'cost'; } catch (e) {}
+function sortSpellsForPicking(list) {
+  const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) || a.school.localeCompare(b.school);
+  return [...list].sort(spellSort === 'cost' ? (a, b) => (parseFloat(a.cost) || 0) - (parseFloat(b.cost) || 0) || byName(a, b) : byName);
+}
+function spellPickLabel(sp) { return `${sp.name} (${parseFloat(sp.cost) || 0} SP)`; }
+// redraw: the name of the function that draws the list again.
+function spellSortToggleHtml(redraw) {
+  const btn = (key, label, title) => `<button type="button" class="btn btn-xs ${spellSort === key ? 'btn-gold' : 'btn-dim'}" aria-pressed="${spellSort === key}" title="${title}" onclick="setSpellSort('${key}');${redraw}()">${label}</button>`;
+  return `<span class="spell-sort">Sort spells: ${btn('name', 'A–Z', 'Alphabetical')}${btn('cost', 'Spell points', 'Total spell points, lowest first')}</span>`;
+}
+function setSpellSort(key) {
+  spellSort = key === 'cost' ? 'cost' : 'name';
+  try { localStorage.setItem(SPELL_SORT_KEY, spellSort); } catch (e) {}
 }
 function pickItemSpellBySearch(i, text) {
   const s = itemSpellDrafts[i];

@@ -752,11 +752,12 @@ function renderBestiaryEditor() {
 
       <div style="font-size:calc(11px * var(--fs));color:var(--gold-dim);text-transform:uppercase;letter-spacing:1px;margin:14px 0 6px">Spells known</div>
       ${(d.spells||[]).length ? `<div style="margin-bottom:6px">${d.spells.map(s=>`<span class="type-badge" style="cursor:pointer;margin:0 4px 4px 0" onclick="removeBestiarySpell('${s.replace(/'/g,"\\'")}')" title="Click to remove">${escapeHtml(s)} ✕</span>`).join('')}</div>` : '<div class="note" style="margin-bottom:6px">None yet.</div>'}
+      ${spellSortToggleHtml('renderBestiaryEditor')}
       <div class="form-row">
         <div class="form-group" style="flex:1">
           <select id="bf-spell-add" class="w-lg">
             <option value="">— add a spell —</option>
-            ${SPELLS.map(s=>`<option>${escapeHtml(s.name)}</option>`).join('')}
+            ${sortSpellsForPicking(SPELLS).map(s=>`<option value="${escapeHtml(s.name)}">${escapeHtml(spellPickLabel(s))}</option>`).join('')}
           </select>
         </div>
         <div class="form-group"><button class="btn btn-dim" onclick="addBestiarySpell()">Add</button></div>

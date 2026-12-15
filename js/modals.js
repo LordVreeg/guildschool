@@ -445,7 +445,7 @@ function itemSpellsSectionHtml(d) {
   const list = (d.spells || []).map((sp, i) => `<div style="display:flex;align-items:center;gap:8px;padding:2px 0">✦ ${escapeHtml(sp.name)} (${escapeHtml(sp.school)}) · Level ${sp.level} · ${escapeHtml(itemSpellOneUse(rule) ? 'one use' : rule === 'potion' ? sp.usesMax + ' use' + (sp.usesMax == 1 ? '' : 's') : sp.period === 'permanent' ? 'permanent' : sp.usesMax + ' ' + itemSpellPeriodLabel(sp.period))}<span class="item-del" style="cursor:pointer;color:var(--red-b)" title="Remove" onclick="removeItemSpellFromDraft(${i})">✕</span></div>`).join('');
   // One selection row per draft, on a single line, ending with ✕
   const rows = itemSpellDrafts.map((s, i) => {
-    const catalog = s.school ? SPELLS.filter(sp => sp.school === s.school).sort((a, b) => a.name.localeCompare(b.name)) : [];
+    const catalog = s.school ? sortSpellsForPicking(SPELLS.filter(sp => sp.school === s.school)) : [];
     // once a catalog spell is picked (found or chosen), the Find box goes and
     // School and Spell are fixed; ✕ the row to pick another
     const picked = !!s.name && catalog.some(sp => sp.name === s.name);
@@ -454,7 +454,7 @@ function itemSpellsSectionHtml(d) {
       : !s.school
       ? '<select class="w-md" disabled><option>— select —</option></select>'
       : catalog.length
-        ? `<select class="w-md" onchange="setItemSpellDraft(${i},'name',this.value,true)">${opt('', '— select —', !s.name)}${catalog.map(sp => opt(sp.name, sp.name, s.name === sp.name)).join('')}</select>`
+        ? `<select class="w-md" onchange="setItemSpellDraft(${i},'name',this.value,true)">${opt('', '— select —', !s.name)}${catalog.map(sp => opt(sp.name, spellPickLabel(sp), s.name === sp.name)).join('')}</select>`
         : `<input class="w-md" value="${escapeHtml(s.name || '')}" placeholder="Type its name" oninput="setItemSpellDraft(${i},'name',this.value)">`;
     return `<div class="form-row item-spell-edit" style="align-items:flex-end;margin-top:6px">
       ${picked ? '' : `<div class="form-group"><label>Find${i === 0 ? infoTip('Type part of a spell\'s name to search every school; picking one fills in School and Spell. Or choose them from the lists.') : ''}</label><input class="w-md" list="item-spell-search" placeholder="Search by name" onchange="pickItemSpellBySearch(${i}, this.value)"></div>`}
@@ -467,12 +467,13 @@ function itemSpellsSectionHtml(d) {
     </div>`;
   }).join('');
   // one suggestion list for every row's Find box: "Spell name — School"
-  const search = rows ? `<datalist id="item-spell-search">${spellSearchOptions().map(o => `<option value="${escapeHtml(o)}">`).join('')}</datalist>` : '';
+  const search = rows ? `<datalist id="item-spell-search">${spellSearchOptions().map(o => `<option value="${escapeHtml(o.value)}" label="${escapeHtml(o.label)}">`).join('')}</datalist>` : '';
   return `
     ${search}
     <hr class="divider">
     <div class="form-group"><label>Spells${infoTip(itemSpellOneUse(rule) ? `A ${rule} holds one or more spells. Each can be cast once and is then gone; the ${rule} goes with its last spell. Casting one opens the spell Cast popup in ${rule === 'scroll' ? 'Scrollcast' : 'Plaque'} mode: it costs spell points, with no success roll.` : (rule === 'potion' ? 'A potion has one spell or one effect, with the Uses set above. Each cast uses one; when they run out the potion is gone. ' : '') + 'Spells are saved with the item. Each is cast at its fixed level, with no spell points, and always succeeds; a cast uses one of its uses.')}</label></div>
     ${list || (rows ? '' : '<div class="note">No spells on this item yet.</div>')}
+    ${rows ? spellSortToggleHtml('renderAddItemModal') : ''}
     ${rows}
     ${rule === 'potion' && ((d.spells || []).length + itemSpellDrafts.length >= 1 || String(d.effect || '').trim()) ? '' : '<div style="margin-top:6px"><button type="button" class="btn btn-dim" onclick="openItemSpellRow()">Add spell</button></div>'}
     `;
@@ -577,7 +578,7 @@ function renderAddSpellModal(justAdded) {
   if (!d) return;
   const opt = (value, label, selected) => `<option value="${escapeHtml(value)}" ${selected ? 'selected' : ''}>${escapeHtml(label)}</option>`;
   const schools = Object.keys(SPELL_SCHOOL_TO_POOL).sort();
-  const catalog = d.school ? SPELLS.filter(sp => sp.school === d.school).sort((x, y) => x.name.localeCompare(y.name)) : [];
+  const catalog = d.school ? sortSpellsForPicking(SPELLS.filter(sp => sp.school === d.school)) : [];
   const def = catalog.find(sp => sp.name === d.name);
   const breakdown = def && def.costs ? spellCostText(def.costs) : '—';
   const char = state.characters[state.activeChar];
@@ -596,11 +597,12 @@ function renderAddSpellModal(justAdded) {
   const spellField = !d.school
     ? `<select class="w-lg" disabled><option>— select —</option></select>`
     : catalog.length
-      ? `<select class="w-lg" onchange="setSpellDraftName(this.value)">${opt('', '— select —', !d.name)}${catalog.map(sp => opt(sp.name, sp.name, d.name === sp.name)).join('')}</select>`
+      ? `<select class="w-lg" onchange="setSpellDraftName(this.value)">${opt('', '— select —', !d.name)}${catalog.map(sp => opt(sp.name, spellPickLabel(sp), d.name === sp.name)).join('')}</select>`
       : `<input class="w-lg" value="${escapeHtml(d.name)}" placeholder="Not in the catalog: type its name" oninput="setSpellDraftName(this.value, true)">`;
   openModal(`
     <h3>${editing ? 'Edit Spell' : 'Add Spell'}</h3>
     ${justAdded ? `<div class="note">Added “${escapeHtml(justAdded)}”. Next spell:</div>` : ''}
+    ${spellSortToggleHtml('renderAddSpellModal')}
     <div class="form-row">
       <div class="form-group"><label>School</label>
         <select class="w-md" onchange="setSpellDraftSchool(this.value)">${opt('', '— select —', !d.school)}${schools.map(sc => opt(sc, sc, d.school === sc)).join('')}</select>
