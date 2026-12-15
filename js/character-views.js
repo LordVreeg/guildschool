@@ -1125,8 +1125,7 @@ function renderSpellModule() {
   const pools = allPools;
   // Spellbook entries with nothing in them (left by the old "Add Spell") are hidden
   const spellbook = char.spellbook || [];
-  const shownSpells = spellbook.map((sp, idx) => ({ sp, idx })).filter(({ sp }) => !isBlankSpell(sp))
-    .sort((a, b) => String(a.sp.name || '').localeCompare(String(b.sp.name || ''), undefined, { sensitivity: 'base' }));
+  const shownSpells = sortSpellsForPicking(spellbook.filter(sp => !isBlankSpell(sp))).map(sp => ({ sp, idx: spellbook.indexOf(sp) }));
 
   const schoolBreakdown = {};
   for (const { sp } of shownSpells) {
@@ -1170,6 +1169,7 @@ function renderSpellModule() {
         </tbody>
       </table>
       ` : ''}
+      ${shownSpells.length > 1 ? spellSortToggleHtml('') : ''}
       <table class="item-table spellbook-table">
         <thead><tr><th>Spell Name</th><th>Level</th><th>Cost</th><th>Duration</th><th>Notes</th><th></th><th></th><th></th></tr></thead>
         <tbody>
@@ -1187,7 +1187,7 @@ function renderSpellModule() {
           <tr>
             <td>${sp.name ? `<a class="wiki-link" href="${spellWikiUrl(sp.name)}" target="_blank" rel="noopener" title="Open the wiki page for ${escapeHtml(sp.name)}">${escapeHtml(sp.name)}</a>` : '—'}</td>
             <td>${level}</td>
-            <td class="note">${breakdown}</td>
+            <td class="note"><strong>${parseFloat(sp.cost) || 0}</strong> (${breakdown})</td>
             <td>${escapeHtml(spellDurationText(catalogEntry && catalogEntry.duration, level))}</td>
             <td><input value="${sp.notes||''}" onchange="updateSpell(${idx},'notes',this.value)"></td>
             <td style="white-space:nowrap">${catalogEntry && catalogEntry.costs ? `<button class="btn btn-gold" style="font-size:calc(11px * var(--fs));padding:3px 8px" onclick="openHardcastModal(${idx})">Cast</button>` : ''}${spellPrepButtonHtml(char, idx, catalogEntry)}</td>
